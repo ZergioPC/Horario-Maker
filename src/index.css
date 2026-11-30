@@ -250,6 +250,21 @@ button {
   font-size: 0.85em;
 }
 
+.item-materia .item-nombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.item-color {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
 .item-materia .item-horas {
   color: #9ca3af;
   font-size: 0.75em;
@@ -326,7 +341,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  background: var(--color-primario);
+  background: var(--item-color, var(--color-primario));
   color: #fff;
   border-radius: 4px;
   padding: 2px 6px;
@@ -422,6 +437,62 @@ main {
 .error {
   color: var(--color-conflicto);
   font-size: 0.8em;
+}
+
+.campo-color {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.campo-color legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.85em;
+}
+
+.selector-color {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.opcion-color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.opcion-color input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.muestra-color {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--color-superficie);
+  box-shadow: 0 0 0 1px var(--color-borde);
+}
+
+.opcion-color.seleccionado .muestra-color {
+  box-shadow: 0 0 0 2px var(--color-texto);
+}
+
+.opcion-color input:focus-visible + .muestra-color {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 3px;
+}
+
+.nombre-color {
+  color: #6b7280;
+  font-size: 0.65em;
+  line-height: 1;
 }
 
 .matriz-scroll {

@@ -6,9 +6,12 @@ import {
   NOMBRES_DIAS,
   cellKey,
 } from "../../constants/horarios";
+import { usePaleta } from "../../hooks/usePaleta";
 import { HorarioItem } from "../HorarioItem";
 
 const HorarioTable = ({ conflictos, onQuitar })=>{
+  const { getColor } = usePaleta();
+
   return (
     <div className="tabla-scroll">
     <table className="tabla-horario">
@@ -35,6 +38,7 @@ const HorarioTable = ({ conflictos, onQuitar })=>{
                       key={materia.id}
                       materia={materia.nombre}
                       curso={materia.grupo}
+                      color={getColor(materia.colorId).valor}
                       conflicto={enConflicto}
                       onQuitar={()=>onQuitar(materia.id)}
                     />

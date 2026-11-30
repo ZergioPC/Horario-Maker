@@ -7,11 +7,16 @@ import {
   cellKey,
   parseCellKey,
 } from "../../constants/horarios";
+import { COLOR_PREDETERMINADO_ID } from "../../constants/paletas";
+import { usePaleta } from "../../hooks/usePaleta";
 import { validateMateria } from "../../utils/horarios";
+import { HorarioSelectorColor } from "../HorarioSelectorColor";
 
 const HorarioFormMat = ({ onCrearMateria })=>{
+  const { paleta } = usePaleta();
   const [nombre, setNombre] = useState("");
   const [grupo, setGrupo] = useState("");
+  const [colorId, setColorId] = useState(COLOR_PREDETERMINADO_ID);
   const [seleccionadas, setSeleccionadas] = useState(() => new Set());
   const [errores, setErrores] = useState({});
 
@@ -32,9 +37,10 @@ const HorarioFormMat = ({ onCrearMateria })=>{
     const errs = validateMateria({ nombre, grupo, horas });
     setErrores(errs);
     if (Object.keys(errs).length > 0) return;
-    onCrearMateria({ nombre: nombre.trim(), grupo: grupo.trim(), horas });
+    onCrearMateria({ nombre: nombre.trim(), grupo: grupo.trim(), horas, colorId });
     setNombre("");
     setGrupo("");
+    setColorId(COLOR_PREDETERMINADO_ID);
     setSeleccionadas(new Set());
   }
 
@@ -63,6 +69,15 @@ const HorarioFormMat = ({ onCrearMateria })=>{
         </label>
         {errores.grupo && <span className="error">{errores.grupo}</span>}
       </div>
+
+      <fieldset className="campo-color">
+        <legend>Color</legend>
+        <HorarioSelectorColor
+          colores={paleta.colores}
+          valor={colorId}
+          onChange={setColorId}
+        />
+      </fieldset>
 
       <fieldset>
         <legend>Horas</legend>

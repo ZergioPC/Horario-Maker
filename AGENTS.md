@@ -18,8 +18,9 @@ Package manager: `pnpm@11.3.0` (do not use npm/yarn).
 
 - `src/main.jsx` → `src/App.jsx` (root; owns modal state + composition)
 - `src/components/HorarioXxx/index.jsx` — one directory per component, `Horario` prefix, `index.jsx`
-- `src/hooks/` — state logic (`useHorariosTabs`, `useLocalStorageState`)
+- `src/hooks/` — state logic (`useHorariosTabs`, `useLocalStorageState`, `usePaleta`)
 - `src/constants/horarios.js` — `DIAS`, `HORAS`, `NOMBRES_DIAS`, `cellKey`/`parseCellKey` helpers
+- `src/constants/paletas.js` — color palette registry (materias store a color id, resolved through `usePaleta`)
 - `src/utils/horarios.js` — pure logic: validation (`validateMateria`) and conflict detection (`getConflicts` returns a `Map` keyed by `"dia-hora"`)
 - `.github/workflows/deploy.yml` — CI/CD: lint + build + deploy on push to `main`
 
