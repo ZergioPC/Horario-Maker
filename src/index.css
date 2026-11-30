@@ -7,6 +7,11 @@
   --color-primario-oscuro: #2254b8;
   --color-conflicto: #e23d3d;
   --color-conflicto-fondo: #fdecec;
+  --color-conflicto-oscuro: #b91c1c;
+  --color-conflicto-calido: #f97316;
+  --color-conflicto-borde: #fde68a;
+  --color-conflicto-brillo: rgba(226, 61, 61, 0.7);
+  --color-conflicto-brillo-calido: rgba(249, 115, 22, 0.55);
   --color-ok: #2e9e5b;
 }
 
@@ -343,13 +348,59 @@ main {
   gap: 4px;
   background: var(--item-color, var(--color-primario));
   color: #fff;
+  border: 2px solid transparent;
   border-radius: 4px;
   padding: 2px 6px;
   margin: 2px;
 }
 
 .item-horario.conflicto {
-  background: var(--color-conflicto);
+  border-color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--color-conflicto-oscuro),
+    var(--color-conflicto),
+    var(--color-conflicto-calido),
+    var(--color-conflicto),
+    var(--color-conflicto-oscuro)
+  );
+  background-size: 300% 300%;
+  box-shadow: 0 0 4px 0 var(--color-conflicto-brillo);
+  animation:
+    conflicto-fondo 4s ease-in-out infinite,
+    conflicto-borde 2s ease-in-out infinite,
+    conflicto-sombra 2.5s ease-in-out infinite;
+}
+
+@keyframes conflicto-fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes conflicto-borde {
+  0%, 100% { border-color: #ffffff; }
+  50% { border-color: var(--color-conflicto-borde); }
+}
+
+@keyframes conflicto-sombra {
+  0%, 100% {
+    box-shadow: 0 0 4px 0 var(--color-conflicto-brillo);
+  }
+  50% {
+    box-shadow:
+      0 0 10px 2px var(--color-conflicto-brillo-calido),
+      0 0 16px 4px var(--color-conflicto-brillo);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-horario.conflicto {
+    animation: none;
+    background-position: 50% 50%;
+    border-color: var(--color-conflicto-borde);
+    box-shadow: 0 0 8px 1px var(--color-conflicto-brillo);
+  }
 }
 
 .item-horario .item-texto {
