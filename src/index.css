@@ -24,6 +24,7 @@
   --borde-grueso: 4px solid var(--color-borde);
   --sombra: 6px 6px 0 var(--color-borde);
   --sombra-sm: 3px 3px 0 var(--color-borde);
+  --grosor-scroll: 8px;
 
   --fuente: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fuente-titulo: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
@@ -38,8 +39,8 @@
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: var(--grosor-scroll);
+  height: var(--grosor-scroll);
 }
 
 ::-webkit-scrollbar-track {
@@ -184,7 +185,8 @@ a:focus-visible {
   align-items: stretch;
   gap: 10px;
   overflow-x: auto;
-  overflow-y: hidden;
+  /* Reserva el alto de la scrollbar horizontal para que no aparezca la vertical. */
+  padding-bottom: var(--grosor-scroll);
   flex: 1;
   min-width: 0;
   white-space: nowrap;
