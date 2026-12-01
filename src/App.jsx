@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 
 import { HorarioHeader } from './components/HorarioHeader';
@@ -13,8 +13,11 @@ import { HorarioFormMat } from './components/HorarioFormMat';
 import { HorarioModalNuevoTab } from './components/HorarioModalNuevoTab';
 import { HorarioAbout } from './components/HorarioAbout';
 import { HorarioAjustes } from './components/HorarioAjustes';
+import { HorarioThemePicker } from './components/HorarioThemePicker';
 
 import { useHorariosTabs } from './hooks/useHorariosTabs';
+import { useLocalStorageState } from './hooks/useLocalStorageState';
+import { THEME_STORAGE_KEY, aplicarTema } from './constants/themes';
 
 function App() {
   const [modalAbierto, setModalAbierto] = useState(false);
@@ -22,6 +25,11 @@ function App() {
   const [modalAbout, setModalAbout] = useState(false);
   const [modalAjustes, setModalAjustes] = useState(false);
   const [asideAbierto, setAsideAbierto] = useState(false);
+  const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
+
+  useEffect(() => {
+    aplicarTema(tema);
+  }, [tema]);
 
   const {
     materias,
@@ -38,6 +46,17 @@ function App() {
   } = useHorariosTabs();
 
   const tabActivo = tabs.find((tab) => tab.id === tabActivoId) ?? tabs[0];
+
+  if (!tema) {
+    return (
+      <HorarioThemePicker
+        onSeleccionar={(nuevoTema) => {
+          aplicarTema(nuevoTema);
+          setTema(nuevoTema);
+        }}
+      />
+    );
+  }
 
   return (
     <>
