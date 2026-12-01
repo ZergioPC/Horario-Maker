@@ -7,7 +7,7 @@ const HorarioTabs = ({ tabs, activoId, onActivar, onCerrar, onCrear })=>{
     const contenedor = scrollRef.current;
     if (!contenedor) return;
     const tab = contenedor.querySelector(".tab-horario");
-    const paso = tab ? tab.getBoundingClientRect().width + 6 : 200;
+    const paso = tab ? tab.getBoundingClientRect().width + 10 : 200;
     contenedor.scrollBy({ left: direccion * paso, behavior: "smooth" });
   };
 
