@@ -1,0 +1,784 @@
+/* Tema minimalista de blanco y negro, inspirado en Notion.
+   Sustituye al antiguo "tema de prueba": bordes finos, sin sombras duras,
+   radios suaves y tipografía del sistema. */
+
+:root[data-theme="minimal"] {
+  --color-fondo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-texto: #191919;
+  --color-borde: #e6e6e3;
+  --color-menos: #787774;
+  --color-primario: #191919;
+  --color-primario-oscuro: #000000;
+  --color-acento: #191919;
+  --color-cielo: #f1f1ef;
+  --color-lima: #f7f7f5;
+  --color-conflicto: #d44c47;
+  --color-conflicto-fondo: #fdf3f2;
+  --color-conflicto-oscuro: #b3322d;
+  --color-conflicto-calido: #cb912f;
+  --color-conflicto-borde: #f3c6c3;
+  --color-conflicto-brillo: rgba(212, 76, 71, 0.18);
+  --color-conflicto-brillo-calido: rgba(203, 145, 47, 0.15);
+  --color-ok: #0f7b6c;
+
+  --fuente: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --fuente-titulo: var(--fuente);
+
+  --borde: 1px solid var(--color-borde);
+  --borde-grueso: 1px solid var(--color-borde);
+  --sombra: none;
+  --sombra-sm: none;
+
+  --radio: 8px;
+  --radio-sm: 6px;
+  --superficie-suave: #f7f7f5;
+  --borde-fuerte: #d3d3d0;
+}
+
+:root[data-theme="minimal"] body {
+  font-weight: 400;
+  background-color: var(--color-fondo);
+  background-image: none;
+}
+
+:root[data-theme="minimal"] ::selection {
+  background: rgba(25, 25, 25, 0.14);
+}
+
+:root[data-theme="minimal"],
+:root[data-theme="minimal"] * {
+  scrollbar-color: var(--borde-fuerte) transparent;
+}
+
+:root[data-theme="minimal"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:root[data-theme="minimal"] ::-webkit-scrollbar-track,
+:root[data-theme="minimal"] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:root[data-theme="minimal"] ::-webkit-scrollbar-thumb {
+  background: #d9d9d6;
+  border: 3px solid #fff;
+  border-radius: 999px;
+}
+
+:root[data-theme="minimal"] ::-webkit-scrollbar-thumb:hover {
+  background: #bdbdb9;
+}
+
+/* ---------- Estructura ---------- */
+
+:root[data-theme="minimal"] #root {
+  gap: 12px;
+  padding: 12px;
+}
+
+/* El panel lateral solo ocupa columna propia en escritorio; en móvil el grid
+   base pasa a una sola columna y el aside se superpone como hoja inferior. */
+@media (min-width: 901px) {
+  :root[data-theme="minimal"] #root {
+    grid-template-columns: 250px 1fr;
+  }
+}
+
+/* ---------- Cabecera ---------- */
+
+:root[data-theme="minimal"] header {
+  border-radius: var(--radio);
+  padding: 12px 16px;
+}
+
+:root[data-theme="minimal"] header h1 {
+  font-family: var(--fuente);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] header span {
+  margin-top: 2px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-menos);
+  font-size: 0.78rem;
+  font-weight: 400;
+  transform: none;
+}
+
+:root[data-theme="minimal"] button {
+  font-weight: 500;
+}
+
+:root[data-theme="minimal"] button:focus-visible,
+:root[data-theme="minimal"] input:focus-visible,
+:root[data-theme="minimal"] a:focus-visible {
+  outline: 2px solid var(--color-texto);
+  outline-offset: 2px;
+}
+
+:root[data-theme="minimal"] .header-icono {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--color-menos);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+:root[data-theme="minimal"] .header-icono:hover {
+  background: var(--superficie-suave);
+  color: var(--color-texto);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .header-icono:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Pestañas de horarios ---------- */
+
+:root[data-theme="minimal"] .tabs-horarios {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+:root[data-theme="minimal"] .tabs-scroll {
+  gap: 6px;
+}
+
+:root[data-theme="minimal"] .tab-flecha {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--color-menos);
+  font-size: 1.1em;
+  font-weight: 500;
+  padding: 4px 8px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+:root[data-theme="minimal"] .tab-flecha:hover {
+  background: var(--superficie-suave);
+  color: var(--color-texto);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .tab-flecha:active {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .tab-horario {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .tab-horario.activa {
+  background: var(--superficie-suave);
+  border-color: var(--borde-fuerte);
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-theme="minimal"] .tab-horario button {
+  color: var(--color-menos);
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+:root[data-theme="minimal"] .tab-horario .tab-nombre {
+  font-size: 0.82em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .tab-horario.activa .tab-nombre {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+:root[data-theme="minimal"] .tab-horario .tab-cerrar {
+  border-left: 1px solid var(--color-borde);
+  color: var(--color-menos);
+  padding: 6px 10px;
+}
+
+:root[data-theme="minimal"] .tab-horario .tab-cerrar:hover:not(:disabled),
+:root[data-theme="minimal"] .tab-horario.activa .tab-cerrar:hover:not(:disabled) {
+  background: rgba(25, 25, 25, 0.06);
+  color: var(--color-texto);
+}
+
+:root[data-theme="minimal"] .tab-nueva {
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--color-menos);
+  font-size: 1em;
+  font-weight: 400;
+  padding: 0 12px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+:root[data-theme="minimal"] .tab-nueva:hover {
+  background: var(--superficie-suave);
+  color: var(--color-texto);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .tab-nueva:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Panel lateral ---------- */
+
+:root[data-theme="minimal"] aside {
+  background: var(--superficie-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: none;
+  gap: 10px;
+  padding: 12px;
+}
+
+:root[data-theme="minimal"] .aside-contenido > button {
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--color-texto);
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 8px 12px;
+  text-transform: none;
+  transition: background 0.12s ease;
+}
+
+:root[data-theme="minimal"] .aside-contenido > button:hover {
+  background: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .aside-contenido > button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .lista-materias {
+  gap: 2px;
+}
+
+:root[data-theme="minimal"] .item-materia {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  font-weight: 500;
+  gap: 2px;
+  padding: 6px 8px;
+  transition: background 0.12s ease;
+}
+
+:root[data-theme="minimal"] .item-materia:hover:not(:disabled) {
+  background: #efefed;
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .item-materia:disabled {
+  background: #efefed;
+  color: var(--color-menos);
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .item-materia .item-grupo {
+  align-self: flex-start;
+  background: rgba(25, 25, 25, 0.05);
+  border: 0;
+  border-radius: 4px;
+  color: var(--color-menos);
+  font-size: 0.72em;
+  font-weight: 500;
+  padding: 0 6px;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .item-color {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 3px;
+}
+
+:root[data-theme="minimal"] .item-borrar {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  color: #a5a29c;
+  font-weight: 400;
+  padding: 4px 7px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+:root[data-theme="minimal"] .item-borrar:hover {
+  background: var(--color-conflicto-fondo);
+  color: var(--color-conflicto);
+}
+
+/* ---------- Tabla del horario ---------- */
+
+:root[data-theme="minimal"] main {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: none;
+  padding: 16px;
+}
+
+:root[data-theme="minimal"] .tabla-horario th,
+:root[data-theme="minimal"] .tabla-horario td {
+  border: 1px solid var(--color-borde);
+  font-weight: 500;
+  padding: 6px;
+}
+
+:root[data-theme="minimal"] .tabla-horario thead th {
+  background: transparent;
+  color: var(--color-menos);
+  font-family: var(--fuente);
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="minimal"] .tabla-horario thead .celda-hora {
+  background: transparent;
+}
+
+:root[data-theme="minimal"] .celda-hora {
+  background: transparent;
+  color: var(--color-menos);
+  font-weight: 500;
+}
+
+:root[data-theme="minimal"] .celda-horario {
+  height: 44px;
+}
+
+:root[data-theme="minimal"] .celda-horario.conflicto {
+  background-color: var(--color-conflicto-fondo);
+  background-image: none;
+}
+
+:root[data-theme="minimal"] .item-horario {
+  background: color-mix(in srgb, var(--item-color, #191919) 10%, #fff);
+  border: 1px solid color-mix(in srgb, var(--item-color, #191919) 28%, #fff);
+  border-left: 3px solid var(--item-color, #191919);
+  border-radius: 4px;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--item-color, #191919) 72%, #191919);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 3px 2px;
+  padding: 4px 6px;
+  text-shadow: none;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .item-horario .item-texto span:last-child {
+  color: var(--color-menos);
+  font-size: 0.8em;
+  opacity: 1;
+}
+
+:root[data-theme="minimal"] .item-horario.conflicto {
+  background: var(--color-conflicto-fondo);
+  border-color: var(--color-conflicto-borde);
+  border-left-color: var(--color-conflicto);
+  box-shadow: none;
+  color: var(--color-conflicto-oscuro);
+  animation: none;
+}
+
+:root[data-theme="minimal"] .item-quitar {
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  font-weight: 400;
+  opacity: 0.55;
+  padding: 1px 4px;
+}
+
+:root[data-theme="minimal"] .item-quitar:hover {
+  background: rgba(25, 25, 25, 0.1);
+  border-color: transparent;
+  color: inherit;
+  opacity: 1;
+}
+
+/* ---------- Modales ---------- */
+
+:root[data-theme="minimal"] .modal-fondo {
+  background: rgba(15, 15, 15, 0.3);
+  backdrop-filter: blur(2px);
+  padding: 48px 16px;
+}
+
+:root[data-theme="minimal"] .modal {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(15, 15, 15, 0.14);
+}
+
+:root[data-theme="minimal"] .modal-cabecera {
+  background: #fff;
+  border-bottom: 1px solid var(--color-borde);
+  padding: 12px 16px;
+}
+
+:root[data-theme="minimal"] .modal-cabecera h2 {
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .modal-cerrar {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--color-menos);
+  font-weight: 400;
+  padding: 2px 7px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+:root[data-theme="minimal"] .modal-cerrar:hover {
+  background: var(--superficie-suave);
+  color: var(--color-texto);
+  transform: none;
+}
+
+:root[data-theme="minimal"] .modal-cerrar:active {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .modal-contenido .campo {
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+:root[data-theme="minimal"] .modal-contenido .campo label {
+  color: var(--color-menos);
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .modal-contenido .campo input {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto);
+  font-weight: 400;
+  padding: 8px 10px;
+}
+
+:root[data-theme="minimal"] .modal-contenido .campo input:focus {
+  border-color: var(--color-texto);
+  outline: 2px solid var(--color-texto);
+  outline-offset: 0;
+}
+
+:root[data-theme="minimal"] .error {
+  background: var(--color-conflicto-fondo);
+  border: 0;
+  border-radius: 4px;
+  color: var(--color-conflicto-oscuro);
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 3px 8px;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] fieldset legend {
+  background: transparent;
+  border: 0;
+  color: var(--color-menos);
+  font-size: 0.8em;
+  font-weight: 500;
+  margin-bottom: 8px;
+  padding: 0 0 8px;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .selector-color {
+  gap: 8px 10px;
+}
+
+:root[data-theme="minimal"] .opcion-color {
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  gap: 4px;
+  padding: 5px 7px;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+:root[data-theme="minimal"] .opcion-color:hover {
+  background: var(--superficie-suave);
+}
+
+:root[data-theme="minimal"] .opcion-color.seleccionado {
+  background: var(--superficie-suave);
+  border-color: var(--color-texto);
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .muestra-color {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .opcion-color.seleccionado .muestra-color {
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .opcion-color input:focus-visible + .muestra-color {
+  outline: 2px solid var(--color-texto);
+  outline-offset: 3px;
+}
+
+:root[data-theme="minimal"] .nombre-color {
+  color: var(--color-menos);
+  font-size: 0.62em;
+  font-weight: 500;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .matriz th,
+:root[data-theme="minimal"] .matriz td {
+  border: 1px solid var(--color-borde);
+  padding: 4px;
+}
+
+:root[data-theme="minimal"] .matriz thead th,
+:root[data-theme="minimal"] .matriz tbody th {
+  background: transparent;
+  color: var(--color-menos);
+  font-weight: 500;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .casilla input {
+  accent-color: var(--color-texto);
+}
+
+:root[data-theme="minimal"] .modal-contenido > button,
+:root[data-theme="minimal"] .modal-contenido form > button {
+  background: var(--color-texto);
+  border: 1px solid var(--color-texto);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 8px;
+  padding: 9px 16px;
+  text-transform: none;
+  transition: background 0.12s ease;
+}
+
+:root[data-theme="minimal"] .modal-contenido > button:hover,
+:root[data-theme="minimal"] .modal-contenido form > button:hover {
+  background: #333;
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="minimal"] .modal-contenido > button:active,
+:root[data-theme="minimal"] .modal-contenido form > button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Acerca de ---------- */
+
+:root[data-theme="minimal"] .about-descripcion h1 {
+  font-family: var(--fuente);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .about-descripcion a {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-texto);
+  font-weight: 500;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--borde-fuerte);
+  text-underline-offset: 3px;
+}
+
+:root[data-theme="minimal"] .about-descripcion a:hover {
+  background: none;
+  box-shadow: none;
+  color: var(--color-menos);
+  text-decoration-color: currentColor;
+  transform: none;
+}
+
+/* ---------- Pantalla de selección de tema ---------- */
+
+:root[data-theme="minimal"] .theme-picker {
+  background-color: #fff;
+  background-image: none;
+}
+
+:root[data-theme="minimal"] .theme-picker-card {
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 40px 32px;
+}
+
+:root[data-theme="minimal"] .horario-logo {
+  background: var(--color-texto);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  color: #fff;
+  font-family: var(--fuente);
+  font-weight: 600;
+}
+
+:root[data-theme="minimal"] .theme-picker-app {
+  font-family: var(--fuente);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .theme-picker-autor {
+  background: none;
+  border: 0;
+  color: var(--color-menos);
+  font-weight: 400;
+  padding: 0;
+}
+
+:root[data-theme="minimal"] .theme-picker-panel {
+  background: var(--superficie-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 20px;
+}
+
+:root[data-theme="minimal"] .theme-picker-panel-titulo {
+  color: var(--color-menos);
+  font-family: var(--fuente);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-theme="minimal"] .theme-picker-aviso {
+  background: transparent;
+  border: 0;
+  color: var(--color-menos);
+  font-weight: 400;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 900px) {
+  :root[data-theme="minimal"] .aside-toggle {
+    background: var(--color-texto);
+    border: 1px solid var(--color-texto);
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(15, 15, 15, 0.18);
+    color: #fff;
+    font-weight: 500;
+    padding: 9px 18px;
+    text-transform: none;
+  }
+
+  :root[data-theme="minimal"] aside {
+    background: var(--superficie-suave);
+    border: 0;
+    border-top: 1px solid var(--color-borde);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -8px 32px rgba(15, 15, 15, 0.12);
+  }
+
+  :root[data-theme="minimal"] .aside-manija {
+    background: transparent;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  :root[data-theme="minimal"] .manija-linea {
+    background: var(--borde-fuerte);
+    border-radius: 999px;
+    height: 4px;
+  }
+
+  :root[data-theme="minimal"] .aside-cerrar {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radio-sm);
+    box-shadow: none;
+    color: var(--color-menos);
+    font-weight: 400;
+  }
+
+  :root[data-theme="minimal"] .aside-cerrar:hover {
+    background: #fff;
+    color: var(--color-texto);
+  }
+
+  :root[data-theme="minimal"] .aside-fade {
+    background: linear-gradient(to top, var(--superficie-suave), transparent);
+  }
+
+  :root[data-theme="minimal"] .modal {
+    box-shadow: 0 16px 48px rgba(15, 15, 15, 0.18);
+  }
+}

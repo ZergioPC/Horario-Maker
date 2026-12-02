@@ -778,7 +778,8 @@ fieldset legend {
   accent-color: var(--color-primario);
 }
 
-.modal-contenido > button {
+.modal-contenido > button,
+.modal-contenido form > button {
   margin-top: 16px;
   background: var(--color-primario);
   color: var(--color-texto);
@@ -790,13 +791,15 @@ fieldset legend {
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
 }
 
-.modal-contenido > button:hover {
+.modal-contenido > button:hover,
+.modal-contenido form > button:hover {
   background: var(--color-lima);
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0 var(--color-borde);
 }
 
-.modal-contenido > button:active {
+.modal-contenido > button:active,
+.modal-contenido form > button:active {
   transform: translate(3px, 3px);
   box-shadow: 2px 2px 0 var(--color-borde);
 }
@@ -856,10 +859,6 @@ fieldset legend {
   background-size: 22px 22px;
   background-position: -11px -11px;
   overflow-y: auto;
-}
-
-:root[data-theme="test"] .theme-picker {
-  background-image: radial-gradient(rgba(139, 140, 248, 0.18) 1.5px, transparent 1.5px);
 }
 
 .theme-picker-card {
@@ -944,7 +943,8 @@ fieldset legend {
   text-align: center;
   color: var(--tema-texto);
   background: var(--tema-superficie);
-  border: 3px solid var(--tema-borde);
+  border: var(--tema-borde-ancho, 3px) solid var(--tema-borde);
+  border-radius: var(--tema-radio, 0);
   box-shadow: var(--tema-sombra);
   transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
   animation: theme-fade-in 0.45s ease both;
@@ -956,25 +956,25 @@ fieldset legend {
 .theme-picker-opcion:nth-child(4) { animation-delay: 0.52s; }
 
 .theme-picker-opcion:hover {
-  transform: translate(-2px, -2px);
-  filter: brightness(1.03);
-  box-shadow: 6px 6px 0 var(--tema-borde);
+  transform: var(--tema-hover, translate(-2px, -2px));
+  filter: var(--tema-filtro-hover, brightness(1.03));
+  box-shadow: var(--tema-sombra-hover, 6px 6px 0 var(--tema-borde));
 }
 
 .theme-picker-opcion:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--tema-borde);
+  transform: var(--tema-activo, translate(2px, 2px));
+  box-shadow: var(--tema-sombra-activo, 1px 1px 0 var(--tema-borde));
 }
 
 .theme-picker-nombre {
   display: inline-block;
   padding: 6px 12px;
-  background: var(--tema-primario);
+  background: var(--tema-nombre-fondo, var(--tema-primario));
   color: var(--tema-primario-texto, var(--tema-texto));
-  border: 2px solid var(--tema-borde);
-  font-family: var(--fuente-titulo);
+  border: var(--tema-nombre-borde-ancho, 2px) solid var(--tema-borde);
+  font-family: var(--tema-fuente, var(--fuente-titulo));
   font-size: 1rem;
-  text-transform: uppercase;
+  text-transform: var(--tema-texto-transform, uppercase);
 }
 
 .theme-picker-aviso {
@@ -986,10 +986,6 @@ fieldset legend {
   font-weight: 700;
   text-align: center;
   animation: theme-fade-in 0.55s ease 0.38s both;
-}
-
-:root[data-theme="test"] .theme-picker-aviso {
-  background: #35375a;
 }
 
 @media (prefers-reduced-motion: reduce) {

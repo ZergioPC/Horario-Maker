@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import './themes/theme-test.css'
+import './themes/theme-minimal.css'
 import App from './App.jsx'
 import { THEME_STORAGE_KEY, aplicarTema } from './constants/themes'
 
