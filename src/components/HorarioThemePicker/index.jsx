@@ -33,6 +33,27 @@ const ESTILOS_TEMA = {
     '--tema-fuente':
       'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
   },
+  nocturno: {
+    '--tema-fondo': '#191919',
+    '--tema-superficie': '#1e1e1e',
+    '--tema-texto': '#e6e6e4',
+    '--tema-borde': '#2f2f2f',
+    '--tema-borde-ancho': '1px',
+    '--tema-radio': '8px',
+    '--tema-primario': '#202020',
+    '--tema-primario-texto': '#e6e6e4',
+    '--tema-acento': '#e6e6e4',
+    '--tema-sombra': 'none',
+    '--tema-sombra-hover': '0 0 0 1px #e6e6e4',
+    '--tema-sombra-activo': 'none',
+    '--tema-hover': 'none',
+    '--tema-activo': 'none',
+    '--tema-nombre-fondo': 'transparent',
+    '--tema-nombre-borde-ancho': '0px',
+    '--tema-texto-transform': 'none',
+    '--tema-fuente':
+      'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+  },
 };
 
 const HorarioThemePicker = ({ onSeleccionar }) => {
