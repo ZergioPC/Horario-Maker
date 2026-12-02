@@ -2,11 +2,6 @@ const THEME_STORAGE_KEY = 'horario-maker:theme';
 
 const TEMAS = [
   {
-    id: 'default',
-    nombre: 'Predeterminado',
-    descripcion: 'El estilo neobrutalista original de Horario Maker.',
-  },
-  {
     id: 'minimal',
     nombre: 'Minimalista',
     descripcion: 'Estética limpia en blanco y negro inspirada en Notion.',
@@ -18,6 +13,11 @@ const TEMAS = [
     descripcion: 'Modo oscuro del estilo minimalista, con contraste suave.',
     estilo: 'minimal',
   },
+  {
+    id: 'default',
+    nombre: 'Neobrutalismo',
+    descripcion: 'El estilo neobrutalista original de Horario Maker.',
+  }
 ];
 
 // El tema "test" existió antes que el minimalista; se mantiene como alias para
