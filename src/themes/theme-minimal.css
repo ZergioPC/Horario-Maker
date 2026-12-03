@@ -869,3 +869,10 @@
     box-shadow: var(--sombra-modal);
   }
 }
+
+:root[data-estilo="minimal"] .horario-export-app,
+:root[data-estilo="minimal"] .horario-export-nombre {
+  font-family: var(--fuente);
+  font-weight: 600;
+  text-transform: none;
+}

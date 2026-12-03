@@ -1,4 +1,4 @@
-import React from "react";
+import React, { forwardRef } from "react";
 
 import {
   DIAS,
@@ -9,12 +9,12 @@ import {
 import { usePaleta } from "../../hooks/usePaleta";
 import { HorarioItem } from "../HorarioItem";
 
-const HorarioTable = ({ conflictos, onQuitar })=>{
+const HorarioTable = forwardRef(({ conflictos, onQuitar }, ref)=>{
   const { getColor } = usePaleta();
 
   return (
     <div className="tabla-scroll">
-    <table className="tabla-horario">
+    <table className="tabla-horario" ref={ref}>
       <thead>
         <tr>
           <th className="celda-hora">Hora</th>
@@ -52,6 +52,8 @@ const HorarioTable = ({ conflictos, onQuitar })=>{
     </table>
     </div>
   );
-}
+});
+
+HorarioTable.displayName = "HorarioTable";
 
 export { HorarioTable };

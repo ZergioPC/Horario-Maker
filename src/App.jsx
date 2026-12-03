@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
 
 import { HorarioHeader } from './components/HorarioHeader';
@@ -18,6 +18,7 @@ import { HorarioThemePicker } from './components/HorarioThemePicker';
 import { useHorariosTabs } from './hooks/useHorariosTabs';
 import { useLocalStorageState } from './hooks/useLocalStorageState';
 import { THEME_STORAGE_KEY, aplicarTema } from './constants/themes';
+import { exportarHorarioComoImagen } from './utils/exportarHorario';
 
 function App() {
   const [modalAbierto, setModalAbierto] = useState(false);
@@ -25,7 +26,9 @@ function App() {
   const [modalAbout, setModalAbout] = useState(false);
   const [modalAjustes, setModalAjustes] = useState(false);
   const [asideAbierto, setAsideAbierto] = useState(false);
+  const [descargando, setDescargando] = useState(false);
   const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
+  const tablaRef = useRef(null);
 
   useEffect(() => {
     aplicarTema(tema);
@@ -47,6 +50,28 @@ function App() {
 
   const tabActivo = tabs.find((tab) => tab.id === tabActivoId) ?? tabs[0];
 
+  const handleDescargarHorario = async () => {
+    console.log("descargando");
+    
+    if (descargando || !tablaRef.current) return;
+    console.log(tablaRef.current);
+    
+
+    setDescargando(true);
+    try {
+      await exportarHorarioComoImagen({
+        nodo: tablaRef.current,
+        nombreTab: tabActivo?.nombre,
+        nombreApp: 'Horario Maker',
+      });
+    } catch (error) {
+      console.error('Error al exportar el horario:', error);
+      alert('No se pudo descargar el horario como imagen.');
+    } finally {
+      setDescargando(false);
+    }
+  };
+
   if (!tema) {
     return (
       <HorarioThemePicker
@@ -65,6 +90,8 @@ function App() {
         autor="Sergio Palacios"
         onAbout={()=>setModalAbout(true)}
         onAjustes={()=>setModalAjustes(true)}
+        onDescargar={handleDescargarHorario}
+        descargando={descargando}
       />
 
       <HorarioAside
@@ -89,6 +116,7 @@ function App() {
           onCrear={()=>setModalNuevoTab(true)}
         />
         <HorarioTable
+          ref={tablaRef}
           conflictos={conflictos}
           onQuitar={quitarDelTablero}
         />

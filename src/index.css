@@ -171,6 +171,13 @@ a:focus-visible {
   box-shadow: 1px 1px 0 var(--color-borde);
 }
 
+.header-icono:disabled {
+  cursor: wait;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: var(--sombra-sm);
+}
+
 .tabs-horarios {
   display: flex;
   align-items: center;
@@ -530,6 +537,51 @@ main {
       3px 3px 0 var(--color-primario),
       0 0 0 3px var(--color-borde);
   }
+}
+
+.horario-export .item-horario.conflicto {
+  animation: none;
+}
+
+.horario-export-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 16px;
+  color: var(--color-texto);
+}
+
+.horario-export-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.horario-export-logo.horario-logo {
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.horario-export-app {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.horario-export-nombre {
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: right;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
