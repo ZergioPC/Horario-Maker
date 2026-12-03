@@ -123,6 +123,8 @@ function App() {
       <HorarioAjustes
         abierto={modalAjustes}
         onCerrar={()=>setModalAjustes(false)}
+        tema={tema}
+        onCambiarTema={setTema}
       />
     </>
   )

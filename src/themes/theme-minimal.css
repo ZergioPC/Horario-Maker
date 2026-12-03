@@ -186,6 +186,7 @@
 
 :root[data-estilo="minimal"] button:focus-visible,
 :root[data-estilo="minimal"] input:focus-visible,
+:root[data-estilo="minimal"] select:focus-visible,
 :root[data-estilo="minimal"] a:focus-visible {
   outline: 2px solid var(--color-texto);
   outline-offset: 2px;
@@ -805,6 +806,19 @@
   border: 0;
   color: var(--color-menos);
   font-weight: 400;
+}
+
+:root[data-estilo="minimal"] .ajustes-seccion-titulo {
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+:root[data-estilo="minimal"] .ajustes-select {
+  border-radius: var(--radio-sm);
+  font-weight: 400;
+  padding: 8px 10px;
 }
 
 /* ---------- Móvil ---------- */

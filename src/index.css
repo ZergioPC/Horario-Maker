@@ -138,6 +138,7 @@ button {
 
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--color-acento);
   outline-offset: 2px;
@@ -950,8 +951,10 @@ fieldset legend {
 
 .theme-picker-opcion {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   width: 100%;
   min-height: 88px;
   padding: 16px;
@@ -963,6 +966,11 @@ fieldset legend {
   box-shadow: var(--tema-sombra);
   transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
   animation: theme-fade-in 0.45s ease both;
+}
+
+.theme-picker-opcion[aria-pressed="true"] {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
 }
 
 .theme-picker-opcion:nth-child(1) { animation-delay: 0.22s; }
@@ -990,6 +998,54 @@ fieldset legend {
   font-family: var(--tema-fuente, var(--fuente-titulo));
   font-size: 1rem;
   text-transform: var(--tema-texto-transform, uppercase);
+}
+
+.theme-picker-actual {
+  color: var(--tema-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+.ajustes-seccion + .ajustes-seccion {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: var(--borde);
+}
+
+.ajustes-seccion-titulo {
+  margin: 0 0 4px;
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.ajustes-seccion-descripcion {
+  margin: 0 0 14px;
+  color: var(--color-menos);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Selector de tema dentro de la ventana de Ajustes. */
+.ajustes-select {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: var(--borde);
+  cursor: pointer;
+}
+
+.ajustes-select:hover {
+  background: var(--color-lima);
 }
 
 .theme-picker-aviso {
