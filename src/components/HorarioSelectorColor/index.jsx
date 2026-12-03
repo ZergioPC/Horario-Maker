@@ -15,13 +15,13 @@ const HorarioSelectorColor = ({ colores, valor, onChange })=>{
             value={color.id}
             checked={valor === color.id}
             onChange={()=>onChange(color.id)}
+            aria-label={color.nombre}
           />
           <span
             className="muestra-color"
             style={{ backgroundColor: color.valor }}
             aria-hidden="true"
           />
-          <span className="nombre-color">{color.nombre}</span>
         </label>
       ))}
     </div>

@@ -575,6 +575,7 @@ main {
   align-items: flex-start;
   justify-content: center;
   padding: 40px 16px;
+  overflow-y: auto;
   z-index: 100;
 }
 
@@ -584,7 +585,7 @@ main {
   box-shadow: 10px 10px 0 var(--color-borde);
   max-width: 720px;
   width: 100%;
-  max-height: calc(100vh - 80px);
+  max-height: 100%;
   overflow-y: auto;
 }
 
@@ -735,14 +736,6 @@ fieldset legend {
 .opcion-color input:focus-visible + .muestra-color {
   outline: 3px solid var(--color-acento);
   outline-offset: 3px;
-}
-
-.nombre-color {
-  color: var(--color-texto);
-  font-size: 0.65em;
-  font-weight: 800;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 .matriz-scroll {
@@ -1201,7 +1194,6 @@ fieldset legend {
   }
 
   .modal {
-    max-height: 100dvh;
     box-shadow: 6px 6px 0 var(--color-borde);
   }
 

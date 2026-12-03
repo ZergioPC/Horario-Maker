@@ -663,13 +663,6 @@
   outline-offset: 3px;
 }
 
-:root[data-estilo="minimal"] .nombre-color {
-  color: var(--color-menos);
-  font-size: 0.62em;
-  font-weight: 500;
-  text-transform: none;
-}
-
 :root[data-estilo="minimal"] .matriz th,
 :root[data-estilo="minimal"] .matriz td {
   border: 1px solid var(--color-borde);
