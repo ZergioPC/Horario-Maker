@@ -672,6 +672,7 @@ main {
 }
 
 fieldset {
+  min-width: 0;
   margin-bottom: 16px;
 }
 
