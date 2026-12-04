@@ -13,7 +13,7 @@ const HorarioAbout = ({ abierto, onCerrar })=>{
     >
       <div className="about-descripcion">
         <h1>Horario Maker</h1>
-        <p>Hecho por Sergio Palacios para facilitar la organización de horarios de la universidad, ya que a esta le vale madres el bienestar de sus estudiantes.</p>
+        <p>Hecho por Sergio Palacios para facilitar la organización de horarios de la universidad, ya que a estas les vale madres el bienestar de sus estudiantes.</p>
 
         <div className="about-links">
           <a

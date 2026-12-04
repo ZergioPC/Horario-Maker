@@ -1,45 +1,49 @@
-# HORARIO MAKER
+<p align="center">
+  <img src="public/Logo.png" alt="Logo de Horario Maker" width="180" />
+</p>
 
-App que facilite la creación de horarios para estudiantes
+<h1 align="center">Horario Maker</h1>
+<p align="center"><strong>Hecho por <a href="https://www.instagram.com/zergiopalacios/">Sergio Palacios</a></strong></p>
 
-> Se podría usar un mcp para obtener los horarios?
+## Descripción
 
-## Importar materias desde JSON
+Horario Maker es una aplicación web para organizar tus materias universitarias de forma rápida y visual porque a las universidades les importa un carajo la estabilidad emocional de sus alumnos _* se enoja*_. 
 
-Desde **Ajustes → Materias → Importar materias…** puedes cargar un archivo JSON
-o pegar su contenido. Las materias válidas se agregan a la lista global y luego
-las puedes pasar al tablero como cualquier otra.
+## Prueba la app
 
-La guía completa está en [`docs/importar-materias.html`](docs/importar-materias.html)
-y también se abre desde el propio panel con el enlace **Ver instrucciones**.
+**[Abrir Horario Maker](https://zergiopc.github.io/Horario-Maker/)**
 
-Formato esperado:
+## Instrucciones de uso
 
-```json
-{
-  "version": 1,
-  "materias": [
-    {
-      "nombre": "Cálculo Diferencial",
-      "grupo": "A",
-      "colorId": "azul",
-      "horas": [
-        { "dia": "LU", "hora": 7 },
-        { "dia": "MI", "hora": 9 }
-      ]
-    }
-  ]
-}
+1. En la pantalla de inicio puedes elegir el tema, importar materias previamente o directamente comenzar.
+2. En el panel lateral _(O en la parte inferior si estas en movil)_ Está el panel para agregar el listado de materias. 
+3. Una vez creada, puedes activarla para tu horario, para quitarla de tu horario lo haces directamente en el tablero.
+4. En el encabezado se encuentra el botón **↓** para descargar tu horario como imagen.
+5. Puedes tener más de un horario en construcción. En la parte superior del tablero puedes agregarlos y gestionarlos.
+
+### Importar materias desde JSON
+
+Puedes importar materias usando el formato `JSON`, tienes una guía de como usar un chat de IA para obtener las materias desde el programa que den las universidades. 
+
+Link de la guía [aquí](https://zergiopc.github.io/Horario-Maker/docs/importar-materias.html).
+
+> También hay un ejemplo descargable para importar materias [`public/ejemplo-materias.json`](public/ejemplo-materias.json).
+
+## Desarrollo
+
+Requiere `pnpm@11.3.0`.
+
+```bash
+pnpm install
+pnpm dev      # servidor de desarrollo
+pnpm lint     # verificar con ESLint
+pnpm build    # generar dist/
 ```
 
-Reglas:
+## Apoya el proyecto
 
-- `nombre` y `grupo` son obligatorios.
-- `horas` debe tener al menos una entrada con `dia` y `hora`.
-- Días aceptados: `LU`, `MA`, `MI`, `JU`, `VI`, `SA` (también `lunes`, `1`, etc.).
-- Horas aceptadas: enteros de 7 a 21, o textos como `"7:00"` / `"07:00"`.
-- `colorId` es opcional; si falta o no existe se asigna uno automáticamente.
-- También se acepta un array en la raíz (`[{ ... }]`) sin el objeto contenedor.
-- Las materias duplicadas (mismo nombre, grupo y horas) se omiten.
+Si Horario Maker te fue útil, puedes invitarme a un café:
 
-Hay un ejemplo descargable en [`public/ejemplo-materias.json`](public/ejemplo-materias.json).
+<a href="https://ko-fi.com/zergiopc" target="_blank" rel="noopener noreferrer">
+  <img src="docs/support_me_on_kofi_badge_red.png" alt="Support me on Ko-fi" width="200" />
+</a>
