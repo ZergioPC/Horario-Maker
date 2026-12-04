@@ -871,6 +871,94 @@ fieldset legend {
   box-shadow: 1px 1px 0 var(--color-borde);
 }
 
+.about-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  align-items: stretch;
+}
+
+.about-descripcion .about-link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--color-superficie, #fff);
+  color: var(--color-texto);
+  border: var(--borde);
+  box-shadow: var(--sombra-chica);
+  text-decoration: none;
+  min-height: 140px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.about-descripcion .about-link-card:hover {
+  background: var(--color-primario);
+  color: var(--color-texto);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-borde);
+}
+
+.about-descripcion .about-link-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-borde);
+}
+
+.about-link-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.15s ease;
+}
+
+.about-descripcion .about-link-card:hover .about-link-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.about-descripcion .about-link-card:active .about-link-icon {
+  transform: scale(0.96);
+}
+
+.about-link-titulo {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  line-height: 1.2;
+}
+
+.about-link-texto {
+  font-size: 0.82em;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.about-descripcion .about-link-card--kofi {
+  justify-content: center;
+  background: #fff7f7;
+}
+
+.about-descripcion .about-link-card--kofi:hover {
+  background: #ffe8e8;
+}
+
+.about-link-icon--kofi {
+  width: min(220px, 100%);
+  height: auto;
+}
+
+.about-descripcion .about-link-card--kofi:hover .about-link-icon--kofi {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+.about-descripcion .about-link-card--kofi:active .about-link-icon--kofi {
+  transform: scale(0.94) rotate(0deg);
+}
+
 @keyframes theme-fade-in {
   from {
     opacity: 0;

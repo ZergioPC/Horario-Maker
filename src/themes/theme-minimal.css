@@ -738,6 +738,54 @@
   transform: none;
 }
 
+:root[data-estilo="minimal"] .about-descripcion .about-link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: none;
+  text-decoration: none;
+  min-height: 140px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+:root[data-estilo="minimal"] .about-descripcion .about-link-card:hover {
+  background: #fafaf9;
+  border-color: var(--borde-fuerte);
+  color: var(--color-texto);
+  transform: translateY(-2px);
+  box-shadow: none;
+  text-decoration: none;
+}
+
+:root[data-estilo="minimal"] .about-descripcion .about-link-card:active {
+  transform: translateY(0);
+}
+
+:root[data-estilo="minimal"] .about-descripcion .about-link-card--kofi {
+  justify-content: center;
+  background: #fffaf9;
+}
+
+:root[data-estilo="minimal"] .about-link-titulo {
+  text-transform: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+:root[data-estilo="minimal"] .about-link-texto {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--color-texto-sec);
+}
+
 /* ---------- Pantalla de inicio ---------- */
 
 :root[data-estilo="minimal"] .inicio {
