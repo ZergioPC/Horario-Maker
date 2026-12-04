@@ -1,4 +1,5 @@
 import { toPng } from 'html-to-image';
+import Logo from '../img/Logo.png';
 
 const sanitizarNombreArchivo = (nombre) => {
   const limpio = nombre
@@ -14,6 +15,18 @@ const sanitizarNombreArchivo = (nombre) => {
 const esperarSiguienteFrame = () =>
   new Promise((resolve) => requestAnimationFrame(() => resolve()));
 
+const esperarImagenes = (raiz) =>
+  Promise.all(
+    Array.from(raiz.querySelectorAll('img')).map((img) => {
+      if (img.complete) return Promise.resolve();
+
+      return new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    }),
+  );
+
 const crearCabeceraExportacion = ({ nombreTab, nombreApp }) => {
   const cabecera = document.createElement('div');
   cabecera.className = 'horario-export-cabecera';
@@ -21,10 +34,11 @@ const crearCabeceraExportacion = ({ nombreTab, nombreApp }) => {
   const marca = document.createElement('div');
   marca.className = 'horario-export-marca';
 
-  const logo = document.createElement('div');
+  const logo = document.createElement('img');
   logo.className = 'horario-logo horario-export-logo';
+  logo.src = Logo;
+  logo.alt = '';
   logo.setAttribute('aria-hidden', 'true');
-  logo.textContent = 'H';
 
   const nombreAplicacion = document.createElement('div');
   nombreAplicacion.className = 'horario-export-app';
@@ -74,6 +88,7 @@ const exportarHorarioComoImagen = async ({ nodo, nombreTab, nombreApp = 'Horario
   document.body.appendChild(contenedor);
 
   try {
+    await esperarImagenes(contenedor);
     await esperarSiguienteFrame();
     await esperarSiguienteFrame();
 

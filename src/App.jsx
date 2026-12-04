@@ -86,8 +86,6 @@ function App() {
   return (
     <>
       <HorarioHeader
-        titulo="Horario Maker"
-        autor="Sergio Palacios"
         onAbout={()=>setModalAbout(true)}
         onAjustes={()=>setModalAjustes(true)}
         onDescargar={handleDescargarHorario}

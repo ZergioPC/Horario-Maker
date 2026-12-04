@@ -1,8 +1,13 @@
+import Logo from '../../img/Logo.svg';
+
 const HorarioLogo = ({ className = '' }) => {
   return (
-    <div className={`horario-logo ${className}`.trim()} aria-hidden="true">
-      H
-    </div>
+    <img
+      src={Logo}
+      className={`horario-logo ${className}`.trim()}
+      alt=""
+      aria-hidden="true"
+    />
   );
 };
 

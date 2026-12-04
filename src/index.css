@@ -97,30 +97,10 @@ header {
   padding: 10px 14px;
 }
 
-header h1 {
-  margin: 0;
-  font-family: var(--fuente-titulo);
-  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-header span {
-  display: inline-block;
-  margin-top: 6px;
-  background: var(--color-primario);
-  border: 2px solid var(--color-borde);
-  padding: 2px 6px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  transform: rotate(-2deg);
-}
-
-.header-titulo {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.horario-logo.header-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 }
 
 .header-botones {
@@ -563,7 +543,6 @@ main {
 .horario-export-logo.horario-logo {
   width: 44px;
   height: 44px;
-  font-size: 1.4rem;
   flex-shrink: 0;
 }
 
@@ -936,20 +915,10 @@ fieldset legend {
 }
 
 .horario-logo {
+  display: block;
   width: 64px;
   height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--picker-texto);
-  border: 0;
-  border-radius: 12px;
-  box-shadow: none;
-  font-family: var(--fuente-picker);
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--picker-superficie);
+  object-fit: contain;
 }
 
 .theme-picker-app {

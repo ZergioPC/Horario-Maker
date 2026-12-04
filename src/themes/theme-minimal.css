@@ -752,16 +752,6 @@
   padding: 40px 32px;
 }
 
-:root[data-estilo="minimal"] .horario-logo {
-  background: var(--color-texto);
-  border: 0;
-  border-radius: 10px;
-  box-shadow: none;
-  color: var(--color-superficie);
-  font-family: var(--fuente);
-  font-weight: 600;
-}
-
 :root[data-estilo="minimal"] .theme-picker-app {
   font-family: var(--fuente);
   font-size: clamp(1.5rem, 3.4vw, 2rem);

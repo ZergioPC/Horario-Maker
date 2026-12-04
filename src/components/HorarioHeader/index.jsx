@@ -1,12 +1,9 @@
-import React from "react";
+import { HorarioLogo } from '../HorarioLogo';
 
-const HorarioHeader = ({ titulo, autor, onAbout, onAjustes, onDescargar, descargando })=>{
+const HorarioHeader = ({ onAbout, onAjustes, onDescargar, descargando })=>{
   return (
     <header>
-      <div className="header-titulo">
-        <h1>{titulo}</h1>
-        <span>por {autor}</span>
-      </div>
+      <HorarioLogo className="header-logo" />
       <div className="header-botones">
         <button
           type="button"
