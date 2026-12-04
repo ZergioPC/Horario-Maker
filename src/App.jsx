@@ -14,7 +14,7 @@ import { HorarioModalNuevoTab } from './components/HorarioModalNuevoTab';
 import { HorarioAbout } from './components/HorarioAbout';
 import { HorarioAjustes } from './components/HorarioAjustes';
 import { HorarioImportar } from './components/HorarioImportar';
-import { HorarioThemePicker } from './components/HorarioThemePicker';
+import { HorarioInicio } from './components/HorarioInicio';
 
 import { useHorariosTabs } from './hooks/useHorariosTabs';
 import { useLocalStorageState } from './hooks/useLocalStorageState';
@@ -30,6 +30,7 @@ function App() {
   const [asideAbierto, setAsideAbierto] = useState(false);
   const [descargando, setDescargando] = useState(false);
   const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
+  const [inicioVisible, setInicioVisible] = useState(()=>!tema);
   const tablaRef = useRef(null);
 
   useEffect(() => {
@@ -83,13 +84,18 @@ function App() {
     }
   };
 
-  if (!tema) {
+  const handleComenzar = () => {
+    if (!tema) setTema('default');
+    setInicioVisible(false);
+  };
+
+  if (inicioVisible) {
     return (
-      <HorarioThemePicker
-        onSeleccionar={(nuevoTema) => {
-          aplicarTema(nuevoTema);
-          setTema(nuevoTema);
-        }}
+      <HorarioInicio
+        tema={tema}
+        onCambiarTema={setTema}
+        onComenzar={handleComenzar}
+        onImportarMaterias={importarMaterias}
       />
     );
   }
