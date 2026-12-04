@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Guía para importar materias a Horario Maker desde un archivo JSON."
+    />
+    <title>Importar materias · Horario Maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --fondo: #f2eee2;
+        --superficie: #fffdf7;
+        --texto: #111111;
+        --menos: #5b5b5b;
+        --borde: #111111;
+        --primario: #ffd93d;
+        --acento: #ff5c8a;
+        --lima: #b9f260;
+        --cielo: #57ccdf;
+        --conflicto: #ff453a;
+        --conflicto-fondo: #ffe1dd;
+        --fuente: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --fuente-titulo: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
+        --borde-grueso: 4px solid var(--borde);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 16px 64px;
+        color: var(--texto);
+        background-color: var(--fondo);
+        background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.5px, transparent 1.5px);
+        background-size: 22px 22px;
+        background-position: -11px -11px;
+        font-family: var(--fuente);
+        font-weight: 500;
+        line-height: 1.55;
+      }
+
+      .documento {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        background: var(--superficie);
+        border: var(--borde-grueso);
+        box-shadow: 10px 10px 0 var(--borde);
+      }
+
+      .cabecera {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        background: var(--primario);
+        border-bottom: var(--borde-grueso);
+      }
+
+      .cabecera h1 {
+        margin: 0;
+        font-family: var(--fuente-titulo);
+        font-size: clamp(1.3rem, 4vw, 1.8rem);
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .volver {
+        padding: 7px 12px;
+        color: var(--texto);
+        background: var(--superficie);
+        border: 3px solid var(--borde);
+        box-shadow: 3px 3px 0 var(--borde);
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .volver:hover {
+        background: var(--lima);
+      }
+
+      main {
+        padding: 24px 20px 28px;
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      h2 {
+        margin: 32px 0 10px;
+        font-family: var(--fuente-titulo);
+        font-size: 1.05rem;
+        text-transform: uppercase;
+      }
+
+      h2:first-child {
+        margin-top: 0;
+      }
+
+      ol,
+      ul {
+        margin: 0 0 16px;
+        padding-left: 22px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      code {
+        padding: 2px 5px;
+        background: #f0ead8;
+        border: 1px solid #d8d0b8;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.88em;
+      }
+
+      pre {
+        margin: 0 0 16px;
+        padding: 16px;
+        overflow-x: auto;
+        color: #f7f4ea;
+        background: #191919;
+        border: 3px solid var(--borde);
+        box-shadow: 4px 4px 0 var(--borde);
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        tab-size: 2;
+      }
+
+      pre code {
+        padding: 0;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        font-size: inherit;
+      }
+
+      .nota {
+        margin: 0 0 18px;
+        padding: 12px 14px;
+        background: var(--cielo);
+        border: 3px solid var(--borde);
+        box-shadow: 4px 4px 0 var(--borde);
+      }
+
+      .nota strong {
+        display: block;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+      }
+
+      table {
+        width: 100%;
+        margin: 0 0 18px;
+        background: var(--superficie);
+        border: 3px solid var(--borde);
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 2px solid var(--borde);
+      }
+
+      th {
+        background: var(--primario);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.03em;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .tabla-scroll {
+        overflow-x: auto;
+        margin-bottom: 18px;
+      }
+
+      .tabla-scroll table {
+        margin-bottom: 0;
+        min-width: 560px;
+      }
+
+      .etiquetas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .etiquetas li {
+        padding: 3px 8px;
+        background: var(--lima);
+        border: 2px solid var(--borde);
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 3px solid var(--borde);
+      }
+
+      .boton {
+        display: inline-block;
+        padding: 10px 16px;
+        color: var(--texto);
+        background: var(--primario);
+        border: 3px solid var(--borde);
+        box-shadow: 4px 4px 0 var(--borde);
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .boton:hover {
+        background: var(--acento);
+        color: #fff;
+      }
+
+      .boton.secundario {
+        background: var(--superficie);
+      }
+
+      .boton.secundario:hover {
+        background: var(--lima);
+        color: var(--texto);
+      }
+
+      .error {
+        color: #9f1b13;
+        font-weight: 700;
+      }
+
+      footer {
+        padding: 14px 20px;
+        color: var(--menos);
+        border-top: 3px solid var(--borde);
+        font-size: 0.82rem;
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 16px 10px 40px;
+        }
+
+        .documento {
+          box-shadow: 6px 6px 0 var(--borde);
+        }
+
+        main {
+          padding: 20px 14px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="documento">
+      <header class="cabecera">
+        <h1>Importar materias</h1>
+        <a class="volver" href="../">← Volver a la app</a>
+      </header>
+
+      <main>
+        <h2>¿Dónde está la opción?</h2>
+        <p>
+          Abre <strong>Ajustes</strong> (⚙), entra en la sección
+          <strong>Materias</strong> y pulsa <strong>Importar materias…</strong>.
+          Se abrirá una ventana donde puedes elegir un archivo JSON o pegar su
+          contenido directamente.
+        </p>
+
+        <h2>Estructura del archivo</h2>
+        <p>
+          El archivo debe ser un objeto con una lista <code>materias</code>. El
+          campo <code>version</code> es opcional.
+        </p>
+        <pre><code>{
+  "version": 1,
+  "materias": [
+    {
+      "nombre": "Cálculo Diferencial",
+      "grupo": "A",
+      "colorId": "azul",
+      "horas": [
+        { "dia": "LU", "hora": 7 },
+        { "dia": "MI", "hora": 9 }
+      ]
+    },
+    {
+      "nombre": "Programación",
+      "grupo": "B",
+      "horas": [
+        { "dia": "MA", "hora": 11 },
+        { "dia": "JU", "hora": 11 }
+      ]
+    }
+  ]
+}</code></pre>
+
+        <div class="nota">
+          <strong>Atajo</strong>
+          También puedes usar un array en la raíz, sin el objeto contenedor:
+          <code>[ { "nombre": "...", "grupo": "...", "horas": [...] } ]</code>.
+        </div>
+
+        <h2>Campos</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Campo</th>
+                <th>Obligatorio</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>version</code></td>
+                <td>No</td>
+                <td>Versión del formato. Actualmente se admite <code>1</code>.</td>
+              </tr>
+              <tr>
+                <td><code>materias</code></td>
+                <td>Sí</td>
+                <td>Lista de materias. Debe tener al menos una.</td>
+              </tr>
+              <tr>
+                <td><code>nombre</code></td>
+                <td>Sí</td>
+                <td>Nombre de la materia, por ejemplo <code>"Cálculo"</code>.</td>
+              </tr>
+              <tr>
+                <td><code>grupo</code></td>
+                <td>Sí</td>
+                <td>Grupo o sección, por ejemplo <code>"A"</code>.</td>
+              </tr>
+              <tr>
+                <td><code>horas</code></td>
+                <td>Sí</td>
+                <td>Lista de bloques con <code>dia</code> y <code>hora</code>.</td>
+              </tr>
+              <tr>
+                <td><code>colorId</code></td>
+                <td>No</td>
+                <td>Color de la materia. Si falta o no existe, se asigna uno automáticamente.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Días y horas aceptadas</h2>
+        <p>Los días se pueden escribir de varias formas:</p>
+        <ul class="etiquetas">
+          <li>LU</li>
+          <li>lunes</li>
+          <li>Lunes</li>
+          <li>MA</li>
+          <li>martes</li>
+          <li>1</li>
+          <li>2</li>
+          <li>…</li>
+          <li>6</li>
+        </ul>
+        <p>
+          Las horas pueden ser números enteros de <code>7</code> a
+          <code>21</code>, o textos como <code>"7:00"</code> y
+          <code>"07:00"</code>. Solo se admiten horas en punto.
+        </p>
+        <p>
+          Los colores disponibles son los de la paleta de la app:
+          <code>azul</code>, <code>cielo</code>, <code>turquesa</code>,
+          <code>verde</code>, <code>oliva</code>, <code>ambar</code>,
+          <code>naranja</code>, <code>rojo</code>, <code>rosa</code>,
+          <code>morado</code>, <code>indigo</code> y <code>pizarra</code>.
+        </p>
+
+        <h2>Cómo se importan las materias</h2>
+        <ol>
+          <li>
+            Las materias correctas se añaden a la <strong>lista global</strong>;
+            no se colocan automáticamente en el tablero.
+          </li>
+          <li>
+            Después puedes pasarlas al horario activo pulsando cada materia en
+            la lista lateral.
+          </li>
+          <li>
+            Si una materia tiene errores, las demás se importan igualmente y los
+            errores se muestran con el número de materia y el campo afectado.
+          </li>
+          <li>
+            Las materias duplicadas (mismo nombre, grupo y horas) se omiten y se
+            informa cuántas se saltaron.
+          </li>
+          <li>
+            Las horas repetidas dentro de una misma materia se eliminan y se
+            muestran como aviso.
+          </li>
+        </ol>
+
+        <h2>Errores comunes</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Mensaje</th>
+                <th>Solución</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="error">El JSON no es válido</td>
+                <td>Revisa comas, comillas y llaves. Puedes validarlo en un editor con formato JSON.</td>
+              </tr>
+              <tr>
+                <td class="error">Se esperaba un objeto con "materias" o un array</td>
+                <td>Envuelve la lista en <code>{ "materias": [...] }</code> o usa un array en la raíz.</td>
+              </tr>
+              <tr>
+                <td class="error">El nombre es obligatorio</td>
+                <td>Cada materia necesita un <code>nombre</code> con texto.</td>
+              </tr>
+              <tr>
+                <td class="error">El grupo es obligatorio</td>
+                <td>Añade un <code>grupo</code> a cada materia.</td>
+              </tr>
+              <tr>
+                <td class="error">Día "XX" no válido</td>
+                <td>Usa <code>LU</code>, <code>MA</code>, <code>MI</code>, <code>JU</code>, <code>VI</code> o <code>SA</code>.</td>
+              </tr>
+              <tr>
+                <td class="error">Hora "X" no válida</td>
+                <td>Usa una hora entera entre 7 y 21, por ejemplo <code>7</code> o <code>"7:00"</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="acciones">
+          <a class="boton" href="../ejemplo-materias.json" download="ejemplo-materias.json">
+            Descargar ejemplo JSON
+          </a>
+          <a class="boton secundario" href="../">Volver a la app</a>
+        </div>
+      </main>
+
+      <footer>
+        Horario Maker · Las instrucciones también están disponibles desde
+        Ajustes → Materias → Importar materias…
+      </footer>
+    </div>
+  </body>
+</html>

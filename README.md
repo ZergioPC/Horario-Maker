@@ -10,6 +10,9 @@ Desde **Ajustes → Materias → Importar materias…** puedes cargar un archivo
 o pegar su contenido. Las materias válidas se agregan a la lista global y luego
 las puedes pasar al tablero como cualquier otra.
 
+La guía completa está en [`docs/importar-materias.html`](docs/importar-materias.html)
+y también se abre desde el propio panel con el enlace **Ver instrucciones**.
+
 Formato esperado:
 
 ```json

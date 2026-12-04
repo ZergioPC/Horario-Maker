@@ -85,13 +85,23 @@ const HorarioImportar = ({ onImportar })=>{
         tablero cuando quieras.
       </p>
 
-      <a
-        className="importar-ejemplo"
-        href={`${import.meta.env.BASE_URL}ejemplo-materias.json`}
-        download="ejemplo-materias.json"
-      >
-        Descargar ejemplo
-      </a>
+      <div className="importar-enlaces">
+        <a
+          className="importar-enlace"
+          href={`${import.meta.env.BASE_URL}docs/importar-materias.html`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver instrucciones
+        </a>
+        <a
+          className="importar-enlace"
+          href={`${import.meta.env.BASE_URL}ejemplo-materias.json`}
+          download="ejemplo-materias.json"
+        >
+          Descargar ejemplo
+        </a>
+      </div>
 
       <div className="importar-archivo">
         <input
