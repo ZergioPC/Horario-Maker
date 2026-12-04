@@ -129,6 +129,77 @@
         font-size: 0.88em;
       }
 
+      .prompt {
+        margin: 0 0 16px;
+        border: 3px solid var(--borde);
+        box-shadow: 4px 4px 0 var(--borde);
+      }
+
+      .prompt-cabecera {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 8px 10px;
+        background: var(--primario);
+        border-bottom: 3px solid var(--borde);
+      }
+
+      .prompt-etiqueta {
+        font-family: var(--fuente-titulo);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+      }
+
+      .boton-copiar {
+        padding: 6px 12px;
+        color: var(--texto);
+        background: var(--superficie);
+        border: 2px solid var(--borde);
+        box-shadow: 2px 2px 0 var(--borde);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .boton-copiar:hover {
+        background: var(--lima);
+      }
+
+      .boton-copiar:active {
+        transform: translate(2px, 2px);
+        box-shadow: none;
+      }
+
+      .boton-copiar.copiado {
+        background: var(--lima);
+      }
+
+      .prompt-aviso {
+        min-height: 0;
+        margin: 0;
+        padding: 0 10px;
+        color: #b9f260;
+        background: #191919;
+        font-size: 0.76rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .prompt-aviso:not(:empty) {
+        padding: 6px 10px 10px;
+      }
+
+      .prompt pre {
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
       pre {
         margin: 0 0 16px;
         padding: 16px;
@@ -151,18 +222,56 @@
         font-size: inherit;
       }
 
+      main img {
+        display: block;
+        width: 100%;
+        max-width: 640px;
+        height: auto;
+        margin: 0 0 20px;
+        border: 3px solid var(--borde);
+        box-shadow: 4px 4px 0 var(--borde);
+        background: #fff;
+        cursor: zoom-in;
+      }
+
+      /* Avisos con aspecto de comentario: burbuja, autor destacado y texto en cursiva. */
       .nota {
-        margin: 0 0 18px;
-        padding: 12px 14px;
-        background: var(--cielo);
+        position: relative;
+        margin: 18px 0 22px;
+        padding: 14px 16px;
+        background: var(--superficie);
         border: 3px solid var(--borde);
         box-shadow: 4px 4px 0 var(--borde);
       }
 
+      .nota::before {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: 32px;
+        width: 22px;
+        height: 14px;
+        background: var(--superficie);
+        border: 3px solid var(--borde);
+        border-bottom: 0;
+        transform: skewX(-28deg);
+      }
+
       .nota strong {
-        display: block;
-        margin-bottom: 2px;
+        display: inline-block;
+        margin-bottom: 6px;
+        padding: 2px 8px;
+        background: var(--primario);
+        border: 2px solid var(--borde);
+        font-family: var(--fuente-titulo);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
+      }
+
+      .nota p {
+        margin: 0;
+        font-style: italic;
       }
 
       table {
@@ -262,6 +371,53 @@
         font-weight: 700;
       }
 
+      /* Visor a pantalla completa de la imagen de ejemplo. */
+      .visor {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 24px 16px;
+        background: rgba(17, 17, 17, 0.92);
+      }
+
+      .visor[hidden] {
+        display: none;
+      }
+
+      .visor img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100dvh - 96px);
+        width: auto;
+        height: auto;
+        margin: 0;
+        border: 3px solid #fff;
+        box-shadow: none;
+        object-fit: contain;
+        cursor: zoom-out;
+      }
+
+      .visor-cerrar {
+        padding: 8px 16px;
+        color: var(--texto);
+        background: var(--primario);
+        border: 3px solid #fff;
+        box-shadow: none;
+        font: inherit;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .visor-cerrar:hover {
+        background: var(--lima);
+      }
+
       footer {
         padding: 14px 20px;
         color: var(--menos);
@@ -269,17 +425,82 @@
         font-size: 0.82rem;
       }
 
-      @media (max-width: 520px) {
+      @media (max-width: 760px) {
         body {
-          padding: 16px 10px 40px;
+          padding: 18px 10px 36px;
+          background-size: 18px 18px;
+          background-position: -9px -9px;
         }
 
         .documento {
+          border-width: 3px;
           box-shadow: 6px 6px 0 var(--borde);
         }
 
+        .cabecera {
+          padding: 12px 14px;
+        }
+
+        .cabecera h1 {
+          font-size: clamp(1.1rem, 6vw, 1.5rem);
+        }
+
         main {
-          padding: 20px 14px 24px;
+          padding: 18px 14px 22px;
+        }
+
+        h2 {
+          margin-top: 26px;
+          font-size: 1rem;
+        }
+
+        pre {
+          padding: 12px;
+          font-size: 0.76rem;
+        }
+
+        .nota {
+          padding: 12px;
+        }
+
+        .nota::before {
+          left: 22px;
+        }
+
+        .acciones {
+          gap: 10px;
+        }
+
+        .acciones .boton {
+          flex: 1 1 170px;
+          text-align: center;
+        }
+
+        footer {
+          padding: 12px 14px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .cabecera .volver {
+          width: 100%;
+          text-align: center;
+        }
+
+        .prompt-cabecera {
+          justify-content: center;
+        }
+
+        .prompt-etiqueta {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
         }
       }
     </style>
@@ -287,147 +508,79 @@
   <body>
     <div class="documento">
       <header class="cabecera">
-        <h1>Importar materias</h1>
+        <h1>Importar materias - Gu&iacute;a</h1>
         <a class="volver" href="../">← Volver a la app</a>
       </header>
 
       <main>
-        <h2>¿Dónde está la opción?</h2>
+        <h2>Extraer los datos</h2>
         <p>
-          Abre <strong>Ajustes</strong> (⚙), entra en la sección
-          <strong>Materias</strong> y pulsa <strong>Importar materias…</strong>.
-          Se abrirá una ventana donde puedes elegir un archivo JSON o pegar su
-          contenido directamente.
+          Obt&eacute;n una <strong>imagen de la programaci&oacute;n</strong> que ofrece tu
+          universidad, similar al siguiente ejemplo. Toca la imagen para ampliarla.
         </p>
 
-        <h2>Estructura del archivo</h2>
+        <img
+          src="example_1.png"
+          alt="Captura de ejemplo de la programaci&oacute;n de materias"
+          title="Toca para ampliar"
+        >
+
+        <div class="nota" role="note">
+          <strong>Importante</strong>
+          <p>
+            En la captura deben verse visibles el <strong>nombre de la materia</strong>
+            y los <strong>d&iacute;as y horas</strong> en que se dicta durante la semana.
+          </p>
+        </div>
+
         <p>
-          El archivo debe ser un objeto con una lista <code>materias</code>. El
-          campo <code>version</code> es opcional.
+          Ahora agrega la imagen en un chat de <strong>IA</strong> seguido del siguiente
+          <em>prompt</em>:
         </p>
-        <pre><code>{
+
+        <div class="prompt">
+          <div class="prompt-cabecera">
+            <span class="prompt-etiqueta">Prompt para copiar</span>
+            <button id="copiar-prompt" type="button" class="boton-copiar">
+              Copiar prompt
+            </button>
+          </div>
+          <pre id="texto-prompt"><code># Instrucciones
+A partir del horario de la imagen, extrae sus datos siguiendo la siguiente estructura json
+
+# FORMATO
+{
   "version": 1,
   "materias": [
     {
-      "nombre": "Cálculo Diferencial",
-      "grupo": "A",
-      "colorId": "azul",
+      "nombre": "NOMBRE",
+      "grupo": "GRUPO",
       "horas": [
         { "dia": "LU", "hora": 7 },
         { "dia": "MI", "hora": 9 }
       ]
-    },
-    {
-      "nombre": "Programación",
-      "grupo": "B",
-      "horas": [
-        { "dia": "MA", "hora": 11 },
-        { "dia": "JU", "hora": 11 }
-      ]
     }
   ]
-}</code></pre>
+}
 
-        <div class="nota">
-          <strong>Atajo</strong>
-          También puedes usar un array en la raíz, sin el objeto contenedor:
-          <code>[ { "nombre": "...", "grupo": "...", "horas": [...] } ]</code>.
+# REGLAS
+| Campo | Obligatorio | Reglas |
+| --- | --- | --- |
+| `version` | No | Si viene, debe ser 1. Si no viene, se asume 1 |
+| `materias` | Sí | Array no vacío |
+| `nombre` | Sí | Texto no vacío, se recorta |
+| `grupo` | No | Si no se encuentra un dato para grupo inventarlo |
+| `horas` | Sí | Array no vacío de `{ dia, hora }` |
+| `horas[].dia` | Sí | LU, MA, MI, JU, VI, SA |
+| `horas[].hora` | Sí | Entero entre 7 y 21 |</code></pre>
+          <p class="prompt-aviso" id="aviso-copiar" role="status" aria-live="polite"></p>
         </div>
 
-        <h2>Campos</h2>
-        <div class="tabla-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Campo</th>
-                <th>Obligatorio</th>
-                <th>Descripción</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>version</code></td>
-                <td>No</td>
-                <td>Versión del formato. Actualmente se admite <code>1</code>.</td>
-              </tr>
-              <tr>
-                <td><code>materias</code></td>
-                <td>Sí</td>
-                <td>Lista de materias. Debe tener al menos una.</td>
-              </tr>
-              <tr>
-                <td><code>nombre</code></td>
-                <td>Sí</td>
-                <td>Nombre de la materia, por ejemplo <code>"Cálculo"</code>.</td>
-              </tr>
-              <tr>
-                <td><code>grupo</code></td>
-                <td>Sí</td>
-                <td>Grupo o sección, por ejemplo <code>"A"</code>.</td>
-              </tr>
-              <tr>
-                <td><code>horas</code></td>
-                <td>Sí</td>
-                <td>Lista de bloques con <code>dia</code> y <code>hora</code>.</td>
-              </tr>
-              <tr>
-                <td><code>colorId</code></td>
-                <td>No</td>
-                <td>Color de la materia. Si falta o no existe, se asigna uno automáticamente.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Días y horas aceptadas</h2>
-        <p>Los días se pueden escribir de varias formas:</p>
-        <ul class="etiquetas">
-          <li>LU</li>
-          <li>lunes</li>
-          <li>Lunes</li>
-          <li>MA</li>
-          <li>martes</li>
-          <li>1</li>
-          <li>2</li>
-          <li>…</li>
-          <li>6</li>
-        </ul>
         <p>
-          Las horas pueden ser números enteros de <code>7</code> a
-          <code>21</code>, o textos como <code>"7:00"</code> y
-          <code>"07:00"</code>. Solo se admiten horas en punto.
+          Esto dar&aacute; como resultado un archivo: puedes
+          <strong>copiar y pegar su texto</strong> o
+          <strong>descargarlo e importarlo</strong> a <em>Horario Maker</em>.
         </p>
-        <p>
-          Los colores disponibles son los de la paleta de la app:
-          <code>azul</code>, <code>cielo</code>, <code>turquesa</code>,
-          <code>verde</code>, <code>oliva</code>, <code>ambar</code>,
-          <code>naranja</code>, <code>rojo</code>, <code>rosa</code>,
-          <code>morado</code>, <code>indigo</code> y <code>pizarra</code>.
-        </p>
-
-        <h2>Cómo se importan las materias</h2>
-        <ol>
-          <li>
-            Las materias correctas se añaden a la <strong>lista global</strong>;
-            no se colocan automáticamente en el tablero.
-          </li>
-          <li>
-            Después puedes pasarlas al horario activo pulsando cada materia en
-            la lista lateral.
-          </li>
-          <li>
-            Si una materia tiene errores, las demás se importan igualmente y los
-            errores se muestran con el número de materia y el campo afectado.
-          </li>
-          <li>
-            Las materias duplicadas (mismo nombre, grupo y horas) se omiten y se
-            informa cuántas se saltaron.
-          </li>
-          <li>
-            Las horas repetidas dentro de una misma materia se eliminan y se
-            muestran como aviso.
-          </li>
-        </ol>
 
         <h2>Errores comunes</h2>
         <div class="tabla-scroll">
@@ -435,17 +588,17 @@
             <thead>
               <tr>
                 <th>Mensaje</th>
-                <th>Solución</th>
+                <th>Soluci&oacute;n</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="error">El JSON no es válido</td>
+                <td class="error">El JSON no es v&aacute;lido</td>
                 <td>Revisa comas, comillas y llaves. Puedes validarlo en un editor con formato JSON.</td>
               </tr>
               <tr>
                 <td class="error">Se esperaba un objeto con "materias" o un array</td>
-                <td>Envuelve la lista en <code>{ "materias": [...] }</code> o usa un array en la raíz.</td>
+                <td>Envuelve la lista en <code>{ "materias": [...] }</code> o usa un array en la ra&iacute;z.</td>
               </tr>
               <tr>
                 <td class="error">El nombre es obligatorio</td>
@@ -453,14 +606,14 @@
               </tr>
               <tr>
                 <td class="error">El grupo es obligatorio</td>
-                <td>Añade un <code>grupo</code> a cada materia.</td>
+                <td>A&ntilde;ade un <code>grupo</code> a cada materia.</td>
               </tr>
               <tr>
-                <td class="error">Día "XX" no válido</td>
+                <td class="error">D&iacute;a "XX" no v&aacute;lido</td>
                 <td>Usa <code>LU</code>, <code>MA</code>, <code>MI</code>, <code>JU</code>, <code>VI</code> o <code>SA</code>.</td>
               </tr>
               <tr>
-                <td class="error">Hora "X" no válida</td>
+                <td class="error">Hora "X" no v&aacute;lida</td>
                 <td>Usa una hora entera entre 7 y 21, por ejemplo <code>7</code> o <code>"7:00"</code>.</td>
               </tr>
             </tbody>
@@ -476,9 +629,100 @@
       </main>
 
       <footer>
-        Horario Maker · Las instrucciones también están disponibles desde
+        Horario Maker · Las instrucciones tambi&eacute;n est&aacute;n disponibles desde
         Ajustes → Materias → Importar materias…
       </footer>
     </div>
+
+    <div class="visor" id="visor-imagen" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+      <img id="visor-img" src="" alt="">
+      <button id="cerrar-visor" type="button" class="visor-cerrar">Cerrar</button>
+    </div>
+
+    <script>
+      (() => {
+        const botonCopiar = document.getElementById('copiar-prompt');
+        const textoPrompt = document.getElementById('texto-prompt');
+        const avisoCopiar = document.getElementById('aviso-copiar');
+        let temporizadorAviso;
+
+        const mostrarAviso = (mensaje) => {
+          avisoCopiar.textContent = mensaje;
+          clearTimeout(temporizadorAviso);
+          temporizadorAviso = setTimeout(() => {
+            avisoCopiar.textContent = '';
+          }, 2200);
+        };
+
+        const copiarTexto = async (texto) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(texto);
+            return true;
+          }
+
+          const temporal = document.createElement('textarea');
+          temporal.value = texto;
+          temporal.setAttribute('readonly', '');
+          temporal.style.position = 'fixed';
+          temporal.style.opacity = '0';
+          document.body.appendChild(temporal);
+          temporal.select();
+          const copiado = document.execCommand('copy');
+          temporal.remove();
+          return copiado;
+        };
+
+        botonCopiar.addEventListener('click', async () => {
+          try {
+            const copiado = await copiarTexto(textoPrompt.innerText);
+            if (!copiado) throw new Error('No se pudo copiar');
+            botonCopiar.textContent = 'Copiado ✓';
+            botonCopiar.classList.add('copiado');
+            mostrarAviso('Prompt copiado al portapapeles.');
+            setTimeout(() => {
+              botonCopiar.textContent = 'Copiar prompt';
+              botonCopiar.classList.remove('copiado');
+            }, 2200);
+          } catch {
+            mostrarAviso('No se pudo copiar. Selecciona el texto manualmente.');
+          }
+        });
+
+        const visor = document.getElementById('visor-imagen');
+        const imagenAmpliada = document.getElementById('visor-img');
+        const cerrarVisor = document.getElementById('cerrar-visor');
+        let ultimoEnfocado = null;
+
+        const abrirVisor = (imagen) => {
+          ultimoEnfocado = document.activeElement;
+          imagenAmpliada.src = imagen.src;
+          imagenAmpliada.alt = imagen.alt;
+          visor.hidden = false;
+          cerrarVisor.focus();
+        };
+
+        const ocultarVisor = () => {
+          visor.hidden = true;
+          imagenAmpliada.removeAttribute('src');
+          ultimoEnfocado?.focus?.();
+        };
+
+        document.querySelectorAll('main img').forEach((imagen) => {
+          imagen.addEventListener('click', () => abrirVisor(imagen));
+        });
+
+        cerrarVisor.addEventListener('click', ocultarVisor);
+
+        visor.addEventListener('click', (evento) => {
+          if (evento.target === visor || evento.target === imagenAmpliada) {
+            ocultarVisor();
+          }
+        });
+
+        document.addEventListener('keydown', (evento) => {
+          if (evento.key === 'Escape' && !visor.hidden) ocultarVisor();
+        });
+      })();
+    </script>
   </body>
 </html>
