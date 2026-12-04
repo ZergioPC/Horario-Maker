@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "materias": [
+    {
+      "nombre": "Cálculo Diferencial",
+      "grupo": "A",
+      "colorId": "azul",
+      "horas": [
+        { "dia": "LU", "hora": 7 },
+        { "dia": "MI", "hora": 9 },
+        { "dia": "VI", "hora": 7 }
+      ]
+    },
+    {
+      "nombre": "Programación Orientada a Objetos",
+      "grupo": "B",
+      "colorId": "verde",
+      "horas": [
+        { "dia": "MA", "hora": 11 },
+        { "dia": "JU", "hora": 11 }
+      ]
+    },
+    {
+      "nombre": "Física Mecánica",
+      "grupo": "A",
+      "horas": [
+        { "dia": "Lunes", "hora": "14:00" },
+        { "dia": "Miércoles", "hora": "16:00" }
+      ]
+    }
+  ]
+}

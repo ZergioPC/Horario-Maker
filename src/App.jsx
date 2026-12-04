@@ -13,6 +13,7 @@ import { HorarioFormMat } from './components/HorarioFormMat';
 import { HorarioModalNuevoTab } from './components/HorarioModalNuevoTab';
 import { HorarioAbout } from './components/HorarioAbout';
 import { HorarioAjustes } from './components/HorarioAjustes';
+import { HorarioImportar } from './components/HorarioImportar';
 import { HorarioThemePicker } from './components/HorarioThemePicker';
 
 import { useHorariosTabs } from './hooks/useHorariosTabs';
@@ -25,6 +26,7 @@ function App() {
   const [modalNuevoTab, setModalNuevoTab] = useState(false);
   const [modalAbout, setModalAbout] = useState(false);
   const [modalAjustes, setModalAjustes] = useState(false);
+  const [modalImportar, setModalImportar] = useState(false);
   const [asideAbierto, setAsideAbierto] = useState(false);
   const [descargando, setDescargando] = useState(false);
   const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
@@ -43,6 +45,7 @@ function App() {
     cerrarTab,
     activarTab,
     crearMateria,
+    importarMaterias,
     eliminarMateria,
     toggleEnTablero,
     quitarDelTablero,
@@ -159,7 +162,19 @@ function App() {
         onCerrar={()=>setModalAjustes(false)}
         tema={tema}
         onCambiarTema={setTema}
+        onImportar={()=>{
+          setModalAjustes(false);
+          setModalImportar(true);
+        }}
       />
+
+      <HorarioModal
+        abierto={modalImportar}
+        onCerrar={()=>setModalImportar(false)}
+        titulo="Importar materias"
+      >
+        <HorarioImportar onImportar={importarMaterias}/>
+      </HorarioModal>
     </>
   )
 }

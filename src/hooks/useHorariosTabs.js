@@ -6,6 +6,7 @@ import {
   PALETA_PREDETERMINADA,
 } from '../constants/paletas';
 import { getConflicts } from '../utils/horarios';
+import { claveMateria } from '../utils/importarMaterias';
 
 const CLAVE_MATERIAS = 'horario-maker:materias';
 const CLAVE_TABS = 'horario-maker:tabs';
@@ -96,6 +97,33 @@ const useHorariosTabs = () => {
     setMaterias((prev) => [...prev, materia]);
   };
 
+  // Importa materias ya normalizadas por `parsearMateriasJSON`. Omite las que
+  // ya existen (misma materia, grupo y horas) y las añade solo a la lista
+  // global; el usuario decide después cuáles pasar al tablero.
+  const importarMaterias = (nuevas) => {
+    if (!Array.isArray(nuevas) || nuevas.length === 0) {
+      return { importadas: 0, duplicadas: 0 };
+    }
+
+    const existentes = new Set(materias.map(claveMateria));
+    const unicas = [];
+    for (const materia of nuevas) {
+      const clave = claveMateria(materia);
+      if (existentes.has(clave)) continue;
+      existentes.add(clave);
+      unicas.push({ ...materia, id: crypto.randomUUID() });
+    }
+
+    if (unicas.length > 0) {
+      setMaterias((prev) => [...prev, ...unicas]);
+    }
+
+    return {
+      importadas: unicas.length,
+      duplicadas: nuevas.length - unicas.length,
+    };
+  };
+
   const toggleEnTablero = (id) => {
     actualizarTab(tabActivo.id, (tab) => ({
       ...tab,
@@ -141,6 +169,7 @@ const useHorariosTabs = () => {
     cerrarTab,
     activarTab,
     crearMateria,
+    importarMaterias,
     eliminarMateria,
     toggleEnTablero,
     quitarDelTablero,

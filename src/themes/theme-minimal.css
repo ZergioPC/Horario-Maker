@@ -804,6 +804,68 @@
   padding: 8px 10px;
 }
 
+:root[data-estilo="minimal"] .ajustes-boton {
+  background: var(--boton-fondo);
+  border: 1px solid var(--boton-fondo);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--boton-texto);
+  font-weight: 500;
+  padding: 8px 12px;
+  text-transform: none;
+}
+
+:root[data-estilo="minimal"] .ajustes-boton:hover {
+  background: var(--boton-hover);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-estilo="minimal"] .ajustes-boton:active {
+  transform: none;
+}
+
+:root[data-estilo="minimal"] .importar-archivo label {
+  background: var(--color-superficie);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  font-weight: 500;
+  text-transform: none;
+}
+
+:root[data-estilo="minimal"] .importar-archivo input[type="file"]:hover + label {
+  background: var(--superficie-hover);
+}
+
+:root[data-estilo="minimal"] .importar textarea {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto);
+}
+
+:root[data-estilo="minimal"] .importar textarea:focus {
+  outline: 2px solid var(--color-texto);
+  outline-offset: 1px;
+}
+
+:root[data-estilo="minimal"] .importar-bloque,
+:root[data-estilo="minimal"] .importar-exito {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+}
+
+:root[data-estilo="minimal"] .importar-exito {
+  background: var(--superficie-suave);
+}
+
+:root[data-estilo="minimal"] .importar-bloque-titulo {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ---------- Móvil ---------- */
 
 @media (max-width: 900px) {

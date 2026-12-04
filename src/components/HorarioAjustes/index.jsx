@@ -3,7 +3,7 @@ import React from "react";
 import { TEMAS, normalizarTema } from "../../constants/themes";
 import { HorarioModal } from "../HorarioModal";
 
-const HorarioAjustes = ({ abierto, onCerrar, tema, onCambiarTema })=>{
+const HorarioAjustes = ({ abierto, onCerrar, tema, onCambiarTema, onImportar })=>{
   const temaActual = normalizarTema(tema) ?? "default";
 
   return (
@@ -29,6 +29,19 @@ const HorarioAjustes = ({ abierto, onCerrar, tema, onCambiarTema })=>{
             </option>
           ))}
         </select>
+      </section>
+
+      <section className="ajustes-seccion">
+        <h3 className="ajustes-seccion-titulo">Materias</h3>
+        <p className="ajustes-seccion-descripcion">
+          Añade varias materias a la lista desde un archivo JSON. Podrás
+          llevarlas al tablero cuando quieras.
+        </p>
+        <button
+          type="button"
+          className="ajustes-boton"
+          onClick={onImportar}
+        >Importar materias…</button>
       </section>
     </HorarioModal>
   );
