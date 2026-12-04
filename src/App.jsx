@@ -50,6 +50,14 @@ function App() {
 
   const tabActivo = tabs.find((tab) => tab.id === tabActivoId) ?? tabs[0];
 
+  // En móvil el aside es una hoja inferior: al añadir una materia se cierra solo
+  // para dejar ver el horario. En escritorio el panel siempre está visible, así que
+  // cambiar el estado no tiene efecto visual.
+  const handleToggleMateria = (id) => {
+    toggleEnTablero(id);
+    setAsideAbierto(false);
+  };
+
   const handleDescargarHorario = async () => {
     console.log("descargando");
     
@@ -101,7 +109,7 @@ function App() {
         <HorarioList
           materias={materias}
           idsEnTablero={tabActivo?.idsEnTablero ?? []}
-          onToggle={toggleEnTablero}
+          onToggle={handleToggleMateria}
           onEliminar={eliminarMateria}
         />
       </HorarioAside>
