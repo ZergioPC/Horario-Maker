@@ -76,6 +76,7 @@ const HorarioImportar = ({ onImportar })=>{
   const cantidadValida = resultado?.materias.length ?? 0;
   const errores = resultado?.errores ?? [];
   const advertencias = resultado?.advertencias ?? [];
+  const autorrellenos = resultado?.autorrellenos ?? [];
 
   return (
     <form className="importar" onSubmit={handleSubmit}>
@@ -151,6 +152,20 @@ const HorarioImportar = ({ onImportar })=>{
                     {error.indice !== null && `Materia ${error.indice + 1} · `}
                     <strong>{error.campo}</strong>: {error.mensaje}
                   </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {autorrellenos.length > 0 && (
+            <div
+              className="importar-bloque importar-bloque-autorelleno"
+              role="alert"
+            >
+              <p className="importar-bloque-titulo">Datos autorrellenados</p>
+              <ul className="importar-lista">
+                {autorrellenos.map((aviso, posicion) => (
+                  <li key={`${aviso}-${posicion}`}>{aviso}</li>
                 ))}
               </ul>
             </div>

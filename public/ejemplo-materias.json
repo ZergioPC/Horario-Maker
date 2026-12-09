@@ -4,6 +4,7 @@
     {
       "nombre": "Cálculo Diferencial",
       "grupo": "A",
+      "creditos": 4,
       "colorId": "azul",
       "horas": [
         { "dia": "LU", "hora": 7 },
@@ -14,6 +15,7 @@
     {
       "nombre": "Programación Orientada a Objetos",
       "grupo": "B",
+      "creditos": 3,
       "colorId": "verde",
       "horas": [
         { "dia": "MA", "hora": 11 },
@@ -23,6 +25,7 @@
     {
       "nombre": "Física Mecánica",
       "grupo": "A",
+      "creditos": 4,
       "horas": [
         { "dia": "Lunes", "hora": "14:00" },
         { "dia": "Miércoles", "hora": "16:00" }

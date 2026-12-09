@@ -1571,6 +1571,10 @@ fieldset legend {
   background: var(--color-conflicto-fondo);
 }
 
+.importar-bloque-autorelleno {
+  background: var(--color-primario);
+}
+
 .importar-bloque-aviso {
   background: var(--color-cielo);
 }

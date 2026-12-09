@@ -1,6 +1,6 @@
 import { DIAS, HORAS, cellKey } from '../constants/horarios';
 import { PALETA_PREDETERMINADA } from '../constants/paletas';
-import { normalizarCreditos } from './horarios';
+import { normalizarCreditos, parsearCreditos } from './horarios';
 
 const VERSION_SOPORTADA = 1;
 const TAMANO_MAXIMO_ARCHIVO = 1024 * 1024;
@@ -57,25 +57,40 @@ const esObjeto = (valor) =>
 const esTextoValido = (valor) =>
   typeof valor === 'string' && valor.trim().length > 0;
 
+const esValorVacio = (valor) =>
+  valor === undefined ||
+  valor === null ||
+  (typeof valor === 'string' && valor.trim() === '');
+
 const resolverColor = (valor) =>
   typeof valor === 'string' && IDS_COLOR.has(valor) ? valor : null;
 
 const normalizarMateria = (cruda, indice, estado) => {
   const errores = [];
   const advertencias = [];
+  const autorrellenos = [];
   const agregarError = (campo, mensaje) =>
     errores.push({ indice, campo, mensaje });
 
   if (!esObjeto(cruda)) {
-    agregarError('materia', 'Debe ser un objeto con nombre, grupo y horas');
-    return { materia: null, errores, advertencias };
+    agregarError('materia', 'Debe ser un objeto con nombre y horas');
+    return { materia: null, errores, advertencias, autorrellenos };
   }
 
   const nombre = esTextoValido(cruda.nombre) ? cruda.nombre.trim() : null;
   if (!nombre) agregarError('nombre', 'El nombre es obligatorio');
 
-  const grupo = esTextoValido(cruda.grupo) ? cruda.grupo.trim() : null;
-  if (!grupo) agregarError('grupo', 'El grupo es obligatorio');
+  const etiqueta = nombre
+    ? `Materia ${indice + 1} (${nombre})`
+    : `Materia ${indice + 1}`;
+
+  let grupo = esTextoValido(cruda.grupo) ? cruda.grupo.trim() : null;
+  if (!grupo) {
+    grupo = 'A';
+    autorrellenos.push(
+      `${etiqueta}: no se encontró el grupo; se asignó "A"`
+    );
+  }
 
   const horas = [];
   if (!Array.isArray(cruda.horas) || cruda.horas.length === 0) {
@@ -109,24 +124,44 @@ const normalizarMateria = (cruda, indice, estado) => {
     });
   }
 
-  if (errores.length > 0) return { materia: null, errores, advertencias };
+  if (errores.length > 0) {
+    return { materia: null, errores, advertencias, autorrellenos: [] };
+  }
+
+  const creditosRecibidos = cruda.creditos;
+  if (parsearCreditos(creditosRecibidos) === null) {
+    if (esValorVacio(creditosRecibidos)) {
+      autorrellenos.push(
+        `${etiqueta}: no se encontraron créditos; se asignó 0`
+      );
+    } else {
+      autorrellenos.push(
+        `${etiqueta}: los créditos "${creditosRecibidos}" no son válidos; se asignó 0`
+      );
+    }
+  }
 
   let colorId = resolverColor(cruda.colorId ?? cruda.color);
   if (!colorId) {
     colorId = estado.colores[estado.siguiente % estado.colores.length];
     estado.siguiente += 1;
     const colorRecibido = cruda.colorId ?? cruda.color;
-    if (colorRecibido !== undefined) {
-      advertencias.push(
-        `Color "${colorRecibido}" no reconocido; se asignó "${colorId}"`
+    if (esValorVacio(colorRecibido)) {
+      autorrellenos.push(
+        `${etiqueta}: no se encontró color; se asignó "${colorId}"`
+      );
+    } else {
+      autorrellenos.push(
+        `${etiqueta}: el color "${colorRecibido}" no es válido; se asignó "${colorId}"`
       );
     }
   }
 
   return {
-    materia: { nombre, grupo, creditos: normalizarCreditos(cruda.creditos), colorId, horas },
+    materia: { nombre, grupo, creditos: normalizarCreditos(creditosRecibidos), colorId, horas },
     errores,
     advertencias,
+    autorrellenos,
   };
 };
 
@@ -134,7 +169,12 @@ const normalizarMateria = (cruda, indice, estado) => {
 // guardar. Es tolerante con formatos comunes (días con nombre, horas "7:00")
 // y devuelve todos los errores encontrados para poder corregir el archivo.
 const parsearMateriasJSON = (texto) => {
-  const resultado = { materias: [], errores: [], advertencias: [] };
+  const resultado = {
+    materias: [],
+    errores: [],
+    advertencias: [],
+    autorrellenos: [],
+  };
 
   if (typeof texto !== 'string' || texto.trim() === '') {
     resultado.errores.push({
@@ -191,13 +231,11 @@ const parsearMateriasJSON = (texto) => {
   };
 
   lista.forEach((cruda, indice) => {
-    const { materia, errores, advertencias } = normalizarMateria(
-      cruda,
-      indice,
-      estado
-    );
+    const { materia, errores, advertencias, autorrellenos } =
+      normalizarMateria(cruda, indice, estado);
     resultado.errores.push(...errores);
     resultado.advertencias.push(...advertencias);
+    resultado.autorrellenos.push(...autorrellenos);
     if (materia) resultado.materias.push(materia);
   });
 

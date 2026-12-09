@@ -530,6 +530,8 @@
           <p>
             En la captura deben verse visibles el <strong>nombre de la materia</strong>
             y los <strong>d&iacute;as y horas</strong> en que se dicta durante la semana.
+            Los <strong>cr&eacute;ditos</strong> son opcionales: si no aparecen, se
+            importan como <code>0</code>.
           </p>
         </div>
 
@@ -555,6 +557,8 @@ A partir del horario de la imagen, extrae sus datos siguiendo la siguiente estru
     {
       "nombre": "NOMBRE",
       "grupo": "GRUPO",
+      "creditos": 3,
+      "colorId": "azul",
       "horas": [
         { "dia": "LU", "hora": 7 },
         { "dia": "MI", "hora": 9 }
@@ -569,10 +573,14 @@ A partir del horario de la imagen, extrae sus datos siguiendo la siguiente estru
 | `version` | No | Si viene, debe ser 1. Si no viene, se asume 1 |
 | `materias` | Sí | Array no vacío |
 | `nombre` | Sí | Texto no vacío, se recorta |
-| `grupo` | No | Si no se encuentra un dato para grupo inventarlo |
+| `grupo` | No | Si no se encuentra un dato para grupo, inventarlo |
+| `creditos` | No | Entero entre 0 y 99. Si la imagen no muestra los créditos, usa 0 |
+| `colorId` | No | azul, cielo, turquesa, verde, oliva, ámbar, naranja, rojo, rosa, morado, índigo o pizarra. Si no viene, la app asigna uno |
 | `horas` | Sí | Array no vacío de `{ dia, hora }` |
 | `horas[].dia` | Sí | LU, MA, MI, JU, VI, SA |
-| `horas[].hora` | Sí | Entero entre 7 y 21 |</code></pre>
+| `horas[].hora` | Sí | Entero entre 7 y 21 |
+
+Si no encuentras los créditos de una materia en la imagen, no los inventes: usa 0.</code></pre>
           <p class="prompt-aviso" id="aviso-copiar" role="status" aria-live="polite"></p>
         </div>
 
@@ -605,10 +613,6 @@ A partir del horario de la imagen, extrae sus datos siguiendo la siguiente estru
                 <td>Cada materia necesita un <code>nombre</code> con texto.</td>
               </tr>
               <tr>
-                <td class="error">El grupo es obligatorio</td>
-                <td>A&ntilde;ade un <code>grupo</code> a cada materia.</td>
-              </tr>
-              <tr>
                 <td class="error">D&iacute;a "XX" no v&aacute;lido</td>
                 <td>Usa <code>LU</code>, <code>MA</code>, <code>MI</code>, <code>JU</code>, <code>VI</code> o <code>SA</code>.</td>
               </tr>
@@ -619,6 +623,13 @@ A partir del horario de la imagen, extrae sus datos siguiendo la siguiente estru
             </tbody>
           </table>
         </div>
+
+        <p>
+          Si el archivo no trae <code>creditos</code>, <code>colorId</code> o
+          <code>grupo</code>, la app los completa autom&aacute;ticamente
+          (<code>0</code>, un color de la paleta y <code>"A"</code>) y muestra un
+          aviso con esos datos antes de importar.
+        </p>
 
         <div class="acciones">
           <a class="boton" href="../ejemplo-materias.json" download="ejemplo-materias.json">
