@@ -44,6 +44,16 @@
   --boton-fondo: #191919;
   --boton-texto: #ffffff;
   --boton-hover: #333333;
+
+  --btn-aceptar-fondo: #2383e2;
+  --btn-aceptar-texto: #ffffff;
+  --btn-aceptar-hover: #1b74c9;
+  --btn-descartar-fondo: var(--superficie-suave);
+  --btn-descartar-texto: var(--color-texto);
+  --btn-descartar-hover: var(--superficie-hover);
+  --btn-borrar-fondo: var(--color-conflicto);
+  --btn-borrar-texto: #ffffff;
+  --btn-borrar-hover: var(--color-conflicto-oscuro);
 }
 
 /* ---------- Paleta nocturna ---------- */
@@ -86,6 +96,16 @@
   --boton-fondo: #e6e6e4;
   --boton-texto: #191919;
   --boton-hover: #d3d3d0;
+
+  --btn-aceptar-fondo: #529cca;
+  --btn-aceptar-texto: #101010;
+  --btn-aceptar-hover: #6db0da;
+  --btn-descartar-fondo: var(--superficie-suave);
+  --btn-descartar-texto: var(--color-texto);
+  --btn-descartar-hover: var(--superficie-hover);
+  --btn-borrar-fondo: var(--color-conflicto);
+  --btn-borrar-texto: #ffffff;
+  --btn-borrar-hover: var(--color-conflicto-oscuro);
 }
 
 /* ---------- Base compartida ---------- */

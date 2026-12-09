@@ -97,6 +97,16 @@ const useHorariosTabs = () => {
     setMaterias((prev) => [...prev, materia]);
   };
 
+  const editarMateria = (id, { nombre, grupo, colorId }) => {
+    setMaterias((prev) =>
+      prev.map((materia) =>
+        materia.id === id
+          ? { ...materia, nombre, grupo, colorId: colorId ?? materia.colorId }
+          : materia
+      )
+    );
+  };
+
   // Importa materias ya normalizadas por `parsearMateriasJSON`. Omite las que
   // ya existen (misma materia, grupo y horas) y las añade solo a la lista
   // global; el usuario decide después cuáles pasar al tablero.
@@ -134,11 +144,6 @@ const useHorariosTabs = () => {
   };
 
   const eliminarMateria = (id) => {
-    const indice = materias.findIndex((tab) => tab.id === id);
-    if (!confirm(
-      "¿Eliminar "+ materias[indice].nombre +"-"+ materias[indice].grupo +"?"
-    )) return;
-
     setMaterias((prev) => prev.filter((materia) => materia.id !== id));
     setTabs((prev) =>
       prev.map((tab) => ({
@@ -169,6 +174,7 @@ const useHorariosTabs = () => {
     cerrarTab,
     activarTab,
     crearMateria,
+    editarMateria,
     importarMaterias,
     eliminarMateria,
     toggleEnTablero,

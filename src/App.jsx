@@ -46,6 +46,7 @@ function App() {
     cerrarTab,
     activarTab,
     crearMateria,
+    editarMateria,
     importarMaterias,
     eliminarMateria,
     toggleEnTablero,
@@ -119,6 +120,7 @@ function App() {
           materias={materias}
           idsEnTablero={tabActivo?.idsEnTablero ?? []}
           onToggle={handleToggleMateria}
+          onEditar={editarMateria}
           onEliminar={eliminarMateria}
         />
       </HorarioAside>

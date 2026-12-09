@@ -427,6 +427,93 @@ aside {
   color: #fff;
 }
 
+.item-menu {
+  flex-shrink: 0;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border: 2px solid var(--color-borde);
+  line-height: 1;
+  padding: 6px 8px;
+  font-size: 1.1em;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+}
+
+.item-menu:hover {
+  background: var(--color-cielo);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--color-borde);
+}
+
+.item-menu:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.aviso-horas {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: #fff3c4;
+  border: 2px solid var(--color-borde);
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+.acciones-edicion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.acciones-edicion button {
+  border: var(--borde);
+  box-shadow: var(--sombra-sm);
+  padding: 10px 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+}
+
+.acciones-edicion button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-borde);
+}
+
+.acciones-edicion button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-borde);
+}
+
+.btn-editar-aceptar {
+  background: var(--btn-aceptar-fondo, #2f6fed);
+  color: var(--btn-aceptar-texto, #fff);
+}
+
+.btn-editar-aceptar:hover {
+  background: var(--btn-aceptar-hover, #255dcc);
+}
+
+.btn-editar-descartar {
+  background: var(--btn-descartar-fondo, #d4d4d4);
+  color: var(--btn-descartar-texto, var(--color-texto));
+}
+
+.btn-editar-descartar:hover {
+  background: var(--btn-descartar-hover, #c2c2c2);
+}
+
+.btn-editar-borrar {
+  background: var(--btn-borrar-fondo, var(--color-conflicto));
+  color: var(--btn-borrar-texto, #fff);
+}
+
+.btn-editar-borrar:hover {
+  background: var(--btn-borrar-hover, var(--color-conflicto-oscuro));
+}
+
 main {
   background: var(--color-superficie);
   border: var(--borde-grueso);
