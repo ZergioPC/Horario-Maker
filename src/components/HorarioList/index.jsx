@@ -32,10 +32,38 @@ const HorarioList = ({ materias, idsEnTablero, onToggle, onEditar, onEliminar })
     setErrores(errs);
     if (Object.keys(errs).length > 0) return;
 
+    const cambios = [];
+    const nombreNuevo = nombre.trim();
+    const grupoNuevo = grupo.trim();
+    const creditosNuevo = Number(creditos);
+
+    if (nombreNuevo !== materiaEditando.nombre) {
+      cambios.push(`Materia: "${materiaEditando.nombre}" → "${nombreNuevo}"`);
+    }
+    if (grupoNuevo !== materiaEditando.grupo) {
+      cambios.push(`Grupo: "${materiaEditando.grupo}" → "${grupoNuevo}"`);
+    }
+    if (creditosNuevo !== Number(materiaEditando.creditos ?? 0)) {
+      cambios.push(`Créditos: ${materiaEditando.creditos ?? 0} → ${creditosNuevo}`);
+    }
+    if (colorId !== (materiaEditando.colorId ?? COLOR_PREDETERMINADO_ID)) {
+      const colorAnterior = getColor(materiaEditando.colorId).nombre;
+      const colorNuevo = getColor(colorId).nombre;
+      cambios.push(`Color: ${colorAnterior} → ${colorNuevo}`);
+    }
+
+    if (cambios.length === 0) {
+      alert("No has hecho ningún cambio.");
+      return;
+    }
+
+    const mensaje = `¿Guardar estos cambios?\n\n${cambios.join("\n")}`;
+    if (!confirm(mensaje)) return;
+
     onEditar(materiaEditando.id, {
-      nombre: nombre.trim(),
-      grupo: grupo.trim(),
-      creditos: Number(creditos),
+      nombre: nombreNuevo,
+      grupo: grupoNuevo,
+      creditos: creditosNuevo,
       colorId,
     });
     cerrarEdicion();
