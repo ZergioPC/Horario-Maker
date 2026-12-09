@@ -5,23 +5,27 @@ import {
   COLOR_PREDETERMINADO_ID,
   PALETA_PREDETERMINADA,
 } from '../constants/paletas';
-import { getConflicts } from '../utils/horarios';
+import { getConflicts, normalizarCreditos } from '../utils/horarios';
 import { claveMateria } from '../utils/importarMaterias';
 
 const CLAVE_MATERIAS = 'horario-maker:materias';
 const CLAVE_TABS = 'horario-maker:tabs';
 const CLAVE_TAB_ACTIVO = 'horario-maker:tabActivoId';
 
-// A las materias antiguas (sin colorId) se les asigna un color de la paleta para
-// que sigan viéndose distintas entre sí.
+// Migra materias antiguas: les asigna un color de la paleta si no tienen
+// `colorId` (para que sigan viéndose distintas entre sí) y completa `creditos`
+// con 0 cuando la propiedad no existe o no es válida.
 const normalizarMaterias = (materias) => {
   if (!Array.isArray(materias)) return [];
   const { colores } = PALETA_PREDETERMINADA;
-  return materias.map((materia, indice) =>
-    materia.colorId
-      ? materia
-      : { ...materia, colorId: colores[indice % colores.length].id }
-  );
+  return materias.map((materia, indice) => {
+    const colorId = materia.colorId ?? colores[indice % colores.length].id;
+    const creditos = normalizarCreditos(materia.creditos);
+    if (materia.colorId === colorId && materia.creditos === creditos) {
+      return materia;
+    }
+    return { ...materia, colorId, creditos };
+  });
 };
 
 const normalizarTabs = (tabs) =>
@@ -39,12 +43,12 @@ const useHorariosTabs = () => {
   );
 
   // Red de seguridad: si la app ya estaba abierta con materias antiguas (por
-  // ejemplo tras una actualización en caliente), completa sus colores y deja
-  // el resultado persistido en localStorage.
+  // ejemplo tras una actualización en caliente), completa sus colores y
+  // créditos y deja el resultado persistido en localStorage.
   useEffect(() => {
-    const conColor = normalizarMaterias(materias);
-    if (conColor.some((materia, indice) => materia !== materias[indice])) {
-      setMaterias(conColor);
+    const normalizadas = normalizarMaterias(materias);
+    if (normalizadas.some((materia, indice) => materia !== materias[indice])) {
+      setMaterias(normalizadas);
     }
   }, [materias, setMaterias]);
 
@@ -86,22 +90,29 @@ const useHorariosTabs = () => {
 
   const activarTab = (id) => setTabActivoId(id);
 
-  const crearMateria = ({ nombre, grupo, horas, colorId }) => {
+  const crearMateria = ({ nombre, grupo, horas, creditos, colorId }) => {
     const materia = {
       id: crypto.randomUUID(),
       nombre,
       grupo,
       horas,
+      creditos: normalizarCreditos(creditos),
       colorId: colorId ?? COLOR_PREDETERMINADO_ID,
     };
     setMaterias((prev) => [...prev, materia]);
   };
 
-  const editarMateria = (id, { nombre, grupo, colorId }) => {
+  const editarMateria = (id, { nombre, grupo, creditos, colorId }) => {
     setMaterias((prev) =>
       prev.map((materia) =>
         materia.id === id
-          ? { ...materia, nombre, grupo, colorId: colorId ?? materia.colorId }
+          ? {
+              ...materia,
+              nombre,
+              grupo,
+              creditos: normalizarCreditos(creditos ?? materia.creditos),
+              colorId: colorId ?? materia.colorId,
+            }
           : materia
       )
     );

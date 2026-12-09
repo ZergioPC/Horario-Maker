@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { COLOR_PREDETERMINADO_ID } from "../../constants/paletas";
 import { usePaleta } from "../../hooks/usePaleta";
-import { validateMateria } from "../../utils/horarios";
+import { validateMateria, CREDITOS_MIN, CREDITOS_MAX } from "../../utils/horarios";
 import { HorarioModal } from "../HorarioModal";
 import { HorarioSelectorColor } from "../HorarioSelectorColor";
 
@@ -11,6 +11,7 @@ const HorarioList = ({ materias, idsEnTablero, onToggle, onEditar, onEliminar })
   const [materiaEditando, setMateriaEditando] = useState(null);
   const [nombre, setNombre] = useState("");
   const [grupo, setGrupo] = useState("");
+  const [creditos, setCreditos] = useState("0");
   const [colorId, setColorId] = useState(COLOR_PREDETERMINADO_ID);
   const [errores, setErrores] = useState({});
 
@@ -18,6 +19,7 @@ const HorarioList = ({ materias, idsEnTablero, onToggle, onEditar, onEliminar })
     setMateriaEditando(materia);
     setNombre(materia.nombre);
     setGrupo(materia.grupo);
+    setCreditos(String(materia.creditos ?? 0));
     setColorId(materia.colorId ?? COLOR_PREDETERMINADO_ID);
     setErrores({});
   };
@@ -26,13 +28,14 @@ const HorarioList = ({ materias, idsEnTablero, onToggle, onEditar, onEliminar })
 
   const handleSubmit = (evento)=>{
     evento.preventDefault();
-    const errs = validateMateria({ nombre, grupo, horas: materiaEditando.horas });
+    const errs = validateMateria({ nombre, grupo, creditos, horas: materiaEditando.horas });
     setErrores(errs);
     if (Object.keys(errs).length > 0) return;
 
     onEditar(materiaEditando.id, {
       nombre: nombre.trim(),
       grupo: grupo.trim(),
+      creditos: Number(creditos),
       colorId,
     });
     cerrarEdicion();
@@ -118,6 +121,21 @@ const HorarioList = ({ materias, idsEnTablero, onToggle, onEditar, onEliminar })
                 />
               </label>
               {errores.grupo && <span className="error">{errores.grupo}</span>}
+            </div>
+
+            <div className="campo">
+              <label>
+                <span>Créditos</span>
+                <input
+                  type="number"
+                  min={CREDITOS_MIN}
+                  max={CREDITOS_MAX}
+                  step={1}
+                  value={creditos}
+                  onChange={(e)=>setCreditos(e.target.value)}
+                />
+              </label>
+              {errores.creditos && <span className="error">{errores.creditos}</span>}
             </div>
 
             <fieldset className="campo-color">

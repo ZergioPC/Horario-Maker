@@ -9,13 +9,14 @@ import {
 } from "../../constants/horarios";
 import { COLOR_PREDETERMINADO_ID } from "../../constants/paletas";
 import { usePaleta } from "../../hooks/usePaleta";
-import { validateMateria } from "../../utils/horarios";
+import { validateMateria, CREDITOS_MIN, CREDITOS_MAX } from "../../utils/horarios";
 import { HorarioSelectorColor } from "../HorarioSelectorColor";
 
 const HorarioFormMat = ({ onCrearMateria })=>{
   const { paleta } = usePaleta();
   const [nombre, setNombre] = useState("");
   const [grupo, setGrupo] = useState("");
+  const [creditos, setCreditos] = useState("0");
   const [colorId, setColorId] = useState(COLOR_PREDETERMINADO_ID);
   const [seleccionadas, setSeleccionadas] = useState(() => new Set());
   const [errores, setErrores] = useState({});
@@ -34,12 +35,19 @@ const HorarioFormMat = ({ onCrearMateria })=>{
     const horas = [...seleccionadas]
       .map(parseCellKey)
       .sort((a, b) => DIAS.indexOf(a.dia) - DIAS.indexOf(b.dia) || a.hora - b.hora);
-    const errs = validateMateria({ nombre, grupo, horas });
+    const errs = validateMateria({ nombre, grupo, creditos, horas });
     setErrores(errs);
     if (Object.keys(errs).length > 0) return;
-    onCrearMateria({ nombre: nombre.trim(), grupo: grupo.trim(), horas, colorId });
+    onCrearMateria({
+      nombre: nombre.trim(),
+      grupo: grupo.trim(),
+      horas,
+      creditos: Number(creditos),
+      colorId,
+    });
     setNombre("");
     setGrupo("");
+    setCreditos("0");
     setColorId(COLOR_PREDETERMINADO_ID);
     setSeleccionadas(new Set());
   }
@@ -68,6 +76,21 @@ const HorarioFormMat = ({ onCrearMateria })=>{
           />
         </label>
         {errores.grupo && <span className="error">{errores.grupo}</span>}
+      </div>
+
+      <div className="campo">
+        <label>
+          <span>Créditos</span>
+          <input
+            type="number"
+            min={CREDITOS_MIN}
+            max={CREDITOS_MAX}
+            step={1}
+            value={creditos}
+            onChange={(e)=>setCreditos(e.target.value)}
+          />
+        </label>
+        {errores.creditos && <span className="error">{errores.creditos}</span>}
       </div>
 
       <fieldset className="campo-color">

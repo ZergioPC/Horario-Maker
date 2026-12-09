@@ -1,5 +1,6 @@
 import { DIAS, HORAS, cellKey } from '../constants/horarios';
 import { PALETA_PREDETERMINADA } from '../constants/paletas';
+import { normalizarCreditos } from './horarios';
 
 const VERSION_SOPORTADA = 1;
 const TAMANO_MAXIMO_ARCHIVO = 1024 * 1024;
@@ -123,7 +124,7 @@ const normalizarMateria = (cruda, indice, estado) => {
   }
 
   return {
-    materia: { nombre, grupo, colorId, horas },
+    materia: { nombre, grupo, creditos: normalizarCreditos(cruda.creditos), colorId, horas },
     errores,
     advertencias,
   };
