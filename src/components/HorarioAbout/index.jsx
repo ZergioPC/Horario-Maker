@@ -4,7 +4,7 @@ import { HorarioModal } from "../HorarioModal";
 import iconGithub from "../../img/GitHub_Invertocat_Black_Clearspace.svg";
 import iconKofi from "../../img/support_me_on_kofi_badge_red.png";
 
-const HorarioAbout = ({ abierto, onCerrar })=>{
+const HorarioAbout = ({ abierto, onCerrar, onVerNovedades })=>{
   return (
     <HorarioModal
       abierto={abierto}
@@ -47,6 +47,18 @@ const HorarioAbout = ({ abierto, onCerrar })=>{
             <span className="about-link-texto">Repositorio del proyecto</span>
           </a>
         </div>
+
+        <section className="ajustes-seccion about-novedades">
+          <h3 className="ajustes-seccion-titulo">Cambios de la versión</h3>
+          <p className="ajustes-seccion-descripcion">
+            Consulta las novedades y mejoras de las últimas actualizaciones.
+          </p>
+          <button
+            type="button"
+            className="ajustes-boton"
+            onClick={onVerNovedades}
+          >Ver lista de cambios</button>
+        </section>
       </div>
     </HorarioModal>
   );

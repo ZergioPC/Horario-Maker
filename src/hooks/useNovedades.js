@@ -69,6 +69,7 @@ const useNovedades = () => {
 
   return {
     novedadesAbiertas: abierto,
+    abrirNovedades: () => setAbierto(true),
     cerrarNovedades: () => setAbierto(false),
   };
 };

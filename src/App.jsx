@@ -34,7 +34,7 @@ function App() {
   const [descargando, setDescargando] = useState(false);
   const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
   const [inicioVisible, setInicioVisible] = useState(()=>!tema);
-  const { novedadesAbiertas, cerrarNovedades } = useNovedades();
+  const { novedadesAbiertas, abrirNovedades, cerrarNovedades } = useNovedades();
   const tablaRef = useRef(null);
 
   useEffect(() => {
@@ -172,6 +172,10 @@ function App() {
       <HorarioAbout
         abierto={modalAbout}
         onCerrar={()=>setModalAbout(false)}
+        onVerNovedades={()=>{
+          setModalAbout(false);
+          abrirNovedades();
+        }}
       />
 
       <HorarioNovedades

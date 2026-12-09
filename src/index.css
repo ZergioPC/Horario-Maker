@@ -995,6 +995,12 @@ fieldset legend {
 
 .novedades-lista li { margin: 8px 0; }
 
+.about-novedades {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: var(--borde);
+}
+
 .about-descripcion a {
   display: inline-block;
   color: var(--color-texto);

@@ -32,6 +32,11 @@ Package manager: `pnpm@11.3.0` (do not use npm/yarn).
 - `PascalCase` components, `camelCase` hooks/helpers, `SCREAMING_SNAKE` constants
 - Quotes/semicolons are mixed in the codebase (not enforced by ESLint) — match surrounding style
 
+## Novedades (changelog)
+
+- After finishing any new change, ask the user whether they want to add it to the changelog (`src/constants/novedades.js`) and what text should be written for it.
+- If confirmed, add the entry to `NOVEDADES` and update `FECHA_NOVEDADES` so existing users see the modal once.
+
 ## Verification
 
 - Run `pnpm lint` before finishing any change.
