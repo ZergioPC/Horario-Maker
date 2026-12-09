@@ -981,6 +981,20 @@ fieldset legend {
 
 .about-descripcion li { margin: 8px 0; }
 
+.novedades-fecha {
+  margin: 0 0 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.novedades-lista {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+.novedades-lista li { margin: 8px 0; }
+
 .about-descripcion a {
   display: inline-block;
   color: var(--color-texto);

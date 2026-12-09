@@ -16,8 +16,10 @@ import { HorarioAjustes } from './components/HorarioAjustes';
 import { HorarioImportar } from './components/HorarioImportar';
 import { HorarioInicio } from './components/HorarioInicio';
 import { HorarioCreditos } from './components/HorarioCreditos';
+import { HorarioNovedades } from './components/HorarioNovedades';
 
 import { useHorariosTabs } from './hooks/useHorariosTabs';
+import { useNovedades } from './hooks/useNovedades';
 import { useLocalStorageState } from './hooks/useLocalStorageState';
 import { THEME_STORAGE_KEY, aplicarTema } from './constants/themes';
 import { exportarHorarioComoImagen } from './utils/exportarHorario';
@@ -32,6 +34,7 @@ function App() {
   const [descargando, setDescargando] = useState(false);
   const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
   const [inicioVisible, setInicioVisible] = useState(()=>!tema);
+  const { novedadesAbiertas, cerrarNovedades } = useNovedades();
   const tablaRef = useRef(null);
 
   useEffect(() => {
@@ -169,6 +172,11 @@ function App() {
       <HorarioAbout
         abierto={modalAbout}
         onCerrar={()=>setModalAbout(false)}
+      />
+
+      <HorarioNovedades
+        abierto={novedadesAbiertas}
+        onCerrar={cerrarNovedades}
       />
 
       <HorarioAjustes
