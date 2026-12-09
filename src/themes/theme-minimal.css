@@ -350,7 +350,7 @@
   padding: 12px;
 }
 
-:root[data-estilo="minimal"] .aside-contenido > button {
+:root[data-estilo="minimal"] .aside-acciones > button {
   background: transparent;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-sm);
@@ -363,15 +363,28 @@
   transition: background 0.12s ease;
 }
 
-:root[data-estilo="minimal"] .aside-contenido > button:hover {
+:root[data-estilo="minimal"] .aside-acciones > button:hover {
   background: var(--superficie-hover);
   transform: none;
   box-shadow: none;
 }
 
-:root[data-estilo="minimal"] .aside-contenido > button:active {
+:root[data-estilo="minimal"] .aside-acciones > button:active {
   transform: none;
   box-shadow: none;
+}
+
+:root[data-estilo="minimal"] .creditos-total {
+  background: var(--superficie-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  box-shadow: none;
+  color: var(--color-menos);
+  font-weight: 600;
+}
+
+:root[data-estilo="minimal"] .creditos-total-numero {
+  color: var(--color-texto);
 }
 
 :root[data-estilo="minimal"] .lista-materias {

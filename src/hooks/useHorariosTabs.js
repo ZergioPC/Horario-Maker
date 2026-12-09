@@ -176,11 +176,22 @@ const useHorariosTabs = () => {
     [materias, tabActivo]
   );
 
+  // Suma de créditos de las materias que están en el tablero del horario activo.
+  const creditosTotales = useMemo(() => {
+    const ids = new Set(tabActivo.idsEnTablero);
+    return materias.reduce(
+      (total, materia) =>
+        ids.has(materia.id) ? total + normalizarCreditos(materia.creditos) : total,
+      0
+    );
+  }, [materias, tabActivo]);
+
   return {
     materias,
     tabs,
     tabActivoId,
     conflictos,
+    creditosTotales,
     crearTab,
     cerrarTab,
     activarTab,

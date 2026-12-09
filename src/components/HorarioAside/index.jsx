@@ -1,6 +1,8 @@
 import React, { useRef, useState } from "react";
 
-const HorarioAside = ({ children, abierto, onAbrir, onCerrar })=>{
+import { HorarioCreditos } from "../HorarioCreditos";
+
+const HorarioAside = ({ children, abierto, onAbrir, onCerrar, creditos })=>{
   const [arrastrando, setArrastrando] = useState(false);
   const [desplazamiento, setDesplazamiento] = useState(0);
   const arrastre = useRef(null);
@@ -30,17 +32,20 @@ const HorarioAside = ({ children, abierto, onAbrir, onCerrar })=>{
 
   return (
     <>
-      <button
-        type="button"
-        className={`aside-toggle${abierto ? " oculto" : ""}`}
-        onPointerDown={iniciarArrastre}
-        onPointerMove={moverArrastre}
-        onPointerUp={terminarArrastre}
-        onPointerCancel={terminarArrastre}
-        aria-label="Mostrar lista de materias"
-      >
-        Materias ▲
-      </button>
+      <div className={`aside-toggle-grupo${abierto ? " oculto" : ""}`}>
+        <button
+          type="button"
+          className="aside-toggle"
+          onPointerDown={iniciarArrastre}
+          onPointerMove={moverArrastre}
+          onPointerUp={terminarArrastre}
+          onPointerCancel={terminarArrastre}
+          aria-label="Mostrar lista de materias"
+        >
+          Materias ▲
+        </button>
+        <HorarioCreditos creditos={creditos} />
+      </div>
 
       <aside
         className={`aside-horario${abierto ? " abierto" : ""}${arrastrando ? " arrastrando" : ""}`}

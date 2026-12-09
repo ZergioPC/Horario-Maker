@@ -15,6 +15,7 @@ import { HorarioAbout } from './components/HorarioAbout';
 import { HorarioAjustes } from './components/HorarioAjustes';
 import { HorarioImportar } from './components/HorarioImportar';
 import { HorarioInicio } from './components/HorarioInicio';
+import { HorarioCreditos } from './components/HorarioCreditos';
 
 import { useHorariosTabs } from './hooks/useHorariosTabs';
 import { useLocalStorageState } from './hooks/useLocalStorageState';
@@ -42,6 +43,7 @@ function App() {
     tabs,
     tabActivoId,
     conflictos,
+    creditosTotales,
     crearTab,
     cerrarTab,
     activarTab,
@@ -114,8 +116,12 @@ function App() {
         abierto={asideAbierto}
         onAbrir={()=>setAsideAbierto(true)}
         onCerrar={()=>setAsideAbierto(false)}
+        creditos={creditosTotales}
       >
-        <HorarioBtnNewMat onClick={()=>setModalAbierto(true)}/>
+        <div className="aside-acciones">
+          <HorarioBtnNewMat onClick={()=>setModalAbierto(true)}/>
+          <HorarioCreditos creditos={creditosTotales} />
+        </div>
         <HorarioList
           materias={materias}
           idsEnTablero={tabActivo?.idsEnTablero ?? []}
