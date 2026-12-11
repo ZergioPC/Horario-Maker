@@ -217,6 +217,7 @@ componentes las consumen con `var()`.
 | `--color-acento` | `outline` de foco y algunos `:hover`. | Accesibilidad y foco visible. |
 | `--color-cielo` | Cabeceras de tabla, hover de elementos, `legend`. | Segunda superficie de apoyo. |
 | `--color-lima` | Hover de botones y estados “activo/éxito” suaves. | Tercera superficie de apoyo. |
+| `--color-fila-alternada` | Fondo de las filas pares del cuerpo de `.tabla-horario`. | Rayado cebra para seguir una fila sin perder el hilo. |
 | `--color-ok` | Reservada. Actualmente **sin usos**. | Compatibilidad. |
 
 ### 3.2 Colores de conflicto
@@ -526,12 +527,23 @@ div.inicio
 | `.tabla-horario thead .celda-hora` | Celda “Hora” de la cabecera. |
 | `.celda-hora` | Columna de horas. |
 | `.celda-horario` | Celda de día/hora. |
+| `.tabla-horario tbody tr:nth-child(even) td:not(.conflicto)` | Celdas de las filas pares del cuerpo: fondo cebra con `--color-fila-alternada`. |
 | `.celda-horario.conflicto` | Celda con dos o más materias solapadas. |
 | `.item-horario` | Tarjeta de materia dentro de la celda. Usa `background: var(--item-color, …)`. |
 | `.item-horario.conflicto` | Tarjeta en conflicto, con patrón animado. |
 | `.item-texto` | Columna con nombre y grupo. |
 | `.item-texto span:last-child` | El grupo, con menor tamaño/opacidad. |
 | `.item-quitar` | Botón ✕ para sacar la materia del tablero. |
+
+> **Rayado cebra.** Las filas pares del `tbody` reciben un fondo tenue para
+> facilitar la lectura horizontal. La regla vive en `index.css` (es estructura,
+> no paleta) y solo consume el token `--color-fila-alternada`: para adaptarla a
+> tu tema redefine ese token, no dupliques la regla. La columna de horas
+> (`th.celda-hora`) mantiene su propio fondo y las celdas con `.conflicto`
+> quedan excluidas (`td:not(.conflicto)`) para que su patrón de alerta se siga
+> viendo sin mezclarse con el rayado. El valor por defecto se calcula con
+> `color-mix(in srgb, var(--color-texto) 5%, transparent)`, así que un tema que
+> solo cambie `--color-texto` ya obtiene un rayado coherente.
 
 ### 6.5 Modales y formularios
 
@@ -830,6 +842,12 @@ Si tu tema desactiva animaciones, respeta `prefers-reduced-motion` y no animes
 | Reutilizar la estética minimalista con otra paleta. | `estilo: 'minimal'` + `:root[data-theme="id"]`. |
 | Crear una estética completamente nueva. | `estilo: 'id'` + `:root[data-estilo="id"]` y, si aplica, `:root[data-theme="id"]`. |
 
+El rayado cebra de la tabla es el único caso donde el tema suele bastar con un
+token: la regla estructural ya existe en `index.css`, así que solo redefine
+`--color-fila-alternada` (más claro u oscuro según tu fondo) si el valor
+derivado de `--color-texto` no te convence. No dupliques la regla
+`tbody tr:nth-child(even) td:not(.conflicto)` en tu tema.
+
 ---
 
 ## 11. Plantilla completa de un tema
@@ -855,6 +873,7 @@ Ejemplo de un tema con paleta propia y estructura propia. Cópialo, cambia
   --color-acento: #ff7aa8;
   --color-cielo: #e8f4ff;
   --color-lima: #e9fbe8;
+  --color-fila-alternada: color-mix(in srgb, var(--color-texto) 4%, transparent);
   --color-conflicto: #e05a6d;
   --color-conflicto-fondo: #fff0f2;
   --color-conflicto-oscuro: #b83a4c;
@@ -1089,6 +1108,8 @@ Antes de dar por terminado un tema:
       visibles y coherentes.
 - [ ] Las celdas e ítems en conflicto se distinguen con y sin animación
       (`prefers-reduced-motion`).
+- [ ] Las filas pares del horario se distinguen ligeramente y las celdas en
+      conflicto conservan su fondo de alerta por encima del rayado.
 - [ ] Los modales, formularios, selector de color, importador, “Acerca de” y
       novedades mantienen buen contraste.
 - [ ] La exportación a PNG conserva el fondo y la cabecera.

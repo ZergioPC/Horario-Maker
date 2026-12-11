@@ -17,6 +17,7 @@
   --color-acento: #191919;
   --color-cielo: #f1f1ef;
   --color-lima: #f7f7f5;
+  --color-fila-alternada: #e6e6e6;
   --color-conflicto: #d44c47;
   --color-conflicto-fondo: #fdf3f2;
   --color-conflicto-oscuro: #b3322d;
@@ -69,6 +70,7 @@
   --color-acento: #e6e6e4;
   --color-cielo: #242424;
   --color-lima: #2a2a2a;
+  --color-fila-alternada: #232323;
   --color-conflicto: #eb5757;
   --color-conflicto-fondo: #332020;
   --color-conflicto-oscuro: #ff8a84;

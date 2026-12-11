@@ -9,7 +9,8 @@ const NOVEDADES = [
   'Ahora se pueden editar las materias después de creadas.',
   'Se agregan los créditos que vale cada materia y un contador global de créditos totales.',
   'Se agrega un panel que muestra los cambios nuevos.',
-  'En github hay instrucciones para agregar tu propio tema'
+  'En github hay instrucciones para agregar tu propio tema',
+  'Ahora puedes ver las horas en formato de 12 o 24 horas desde Ajustes (por defecto 12 horas).'
 ];
 
 const NOVEDADES_STORAGE_KEY = 'horario-maker:novedades-fecha';

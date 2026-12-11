@@ -11,6 +11,7 @@
   --color-acento: #ff5c8a;
   --color-cielo: #57ccdf;
   --color-lima: #b9f260;
+  --color-fila-alternada: color-mix(in srgb, var(--color-texto) 15%, transparent);
   --color-conflicto: #ff453a;
   --color-conflicto-fondo: #ffe1dd;
   --color-conflicto-oscuro: #c61f14;
@@ -603,6 +604,11 @@ main {
   min-width: 100px;
   height: 46px;
   vertical-align: top;
+}
+
+/* Filas alternas del cuerpo para mejorar la lectura del horario. */
+.tabla-horario tbody tr:nth-child(even) td:not(.conflicto) {
+  background-color: var(--color-fila-alternada);
 }
 
 .celda-horario.conflicto {
