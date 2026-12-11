@@ -22,6 +22,7 @@ import { useHorariosTabs } from './hooks/useHorariosTabs';
 import { useNovedades } from './hooks/useNovedades';
 import { useLocalStorageState } from './hooks/useLocalStorageState';
 import { THEME_STORAGE_KEY, aplicarTema } from './constants/themes';
+import { FORMATO_HORA_STORAGE_KEY } from './constants/horarios';
 import { exportarHorarioComoImagen } from './utils/exportarHorario';
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
   const [asideAbierto, setAsideAbierto] = useState(false);
   const [descargando, setDescargando] = useState(false);
   const [tema, setTema] = useLocalStorageState(THEME_STORAGE_KEY, null);
+  const [formato12, setFormato12] = useLocalStorageState(FORMATO_HORA_STORAGE_KEY, true);
   const [inicioVisible, setInicioVisible] = useState(()=>!tema);
   const { novedadesAbiertas, abrirNovedades, cerrarNovedades } = useNovedades();
   const tablaRef = useRef(null);
@@ -145,6 +147,7 @@ function App() {
           ref={tablaRef}
           conflictos={conflictos}
           onQuitar={quitarDelTablero}
+          formato12={formato12}
         />
       </HorarioMain>
 
@@ -188,6 +191,8 @@ function App() {
         onCerrar={()=>setModalAjustes(false)}
         tema={tema}
         onCambiarTema={setTema}
+        formato12={formato12}
+        onCambiarFormato12={setFormato12}
         onImportar={()=>{
           setModalAjustes(false);
           setModalImportar(true);

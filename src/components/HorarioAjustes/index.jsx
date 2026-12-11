@@ -3,7 +3,7 @@ import React from "react";
 import { TEMAS, normalizarTema } from "../../constants/themes";
 import { HorarioModal } from "../HorarioModal";
 
-const HorarioAjustes = ({ abierto, onCerrar, tema, onCambiarTema, onImportar })=>{
+const HorarioAjustes = ({ abierto, onCerrar, tema, onCambiarTema, formato12, onCambiarFormato12, onImportar })=>{
   const temaActual = normalizarTema(tema) ?? "default";
 
   return (
@@ -29,6 +29,21 @@ const HorarioAjustes = ({ abierto, onCerrar, tema, onCambiarTema, onImportar })=
             </option>
           ))}
         </select>
+      </section>
+
+      <section className="ajustes-seccion">
+        <h3 className="ajustes-seccion-titulo">Formato de hora</h3>
+        <p className="ajustes-seccion-descripcion">
+          Elige cómo se muestran las horas en el horario.
+        </p>
+        <label className="ajustes-opcion">
+          <input
+            type="checkbox"
+            checked={formato12}
+            onChange={(evento)=>onCambiarFormato12(evento.target.checked)}
+          />
+          Usar formato de 12 horas
+        </label>
       </section>
 
       <section className="ajustes-seccion">

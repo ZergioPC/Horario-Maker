@@ -5,11 +5,12 @@ import {
   HORAS,
   NOMBRES_DIAS,
   cellKey,
+  formatearHora,
 } from "../../constants/horarios";
 import { usePaleta } from "../../hooks/usePaleta";
 import { HorarioItem } from "../HorarioItem";
 
-const HorarioTable = forwardRef(({ conflictos, onQuitar }, ref)=>{
+const HorarioTable = forwardRef(({ conflictos, onQuitar, formato12 = true }, ref)=>{
   const { getColor } = usePaleta();
 
   return (
@@ -26,7 +27,7 @@ const HorarioTable = forwardRef(({ conflictos, onQuitar }, ref)=>{
       <tbody>
         {HORAS.map((hora) => (
           <tr key={hora}>
-            <th className="celda-hora">{hora}:00</th>
+            <th className="celda-hora">{formatearHora(hora, formato12)}</th>
             {DIAS.map((dia) => {
               const clave = cellKey(dia, hora);
               const celdas = conflictos.get(clave) ?? [];

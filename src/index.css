@@ -1432,6 +1432,22 @@ fieldset legend {
   background: var(--color-lima);
 }
 
+.ajustes-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ajustes-opcion input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-texto);
+  cursor: pointer;
+}
+
 .ajustes-boton {
   display: inline-block;
   padding: 10px 14px;
