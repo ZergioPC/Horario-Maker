@@ -90,7 +90,7 @@ const HorarioImportar = ({ onImportar })=>{
         <a
           className="importar-enlace"
           href={`${import.meta.env.BASE_URL}docs/importar-materias.html`}
-          target="_blank"
+          target="_self"
           rel="noopener noreferrer"
         >
           Ver instrucciones
