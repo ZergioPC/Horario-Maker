@@ -12,7 +12,7 @@ const HorarioHeader = ({ onAbout, onAjustes, onDescargar, descargando })=>{
           disabled={descargando}
           aria-label="Descargar horario como imagen"
           title="Descargar horario como imagen"
-        >↓</button>
+        >📷</button>
         <button
           type="button"
           className="header-icono"
