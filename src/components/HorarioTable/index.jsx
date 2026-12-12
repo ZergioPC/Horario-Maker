@@ -27,7 +27,15 @@ const HorarioTable = forwardRef(({ conflictos, onQuitar, formato12 = true }, ref
       <tbody>
         {HORAS.map((hora) => (
           <tr key={hora}>
-            <th className="celda-hora">{formatearHora(hora, formato12)}</th>
+            <th className="celda-hora">
+              <div className="hora">
+                <span className="hora-inicio">{formatearHora(hora, formato12)}</span>
+                <span className="hora-fin">
+                  <span className="hora-separador">a</span>
+                  <span>{formatearHora(hora + 1, formato12)}</span>
+                </span>
+              </div>
+            </th>
             {DIAS.map((dia) => {
               const clave = cellKey(dia, hora);
               const celdas = conflictos.get(clave) ?? [];

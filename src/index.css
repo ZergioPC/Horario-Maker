@@ -600,6 +600,31 @@ main {
   text-align: center;
 }
 
+/* Rango horario de cada fila: la hora de inicio y, debajo, la de fin. */
+.hora {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.hora-inicio {
+  font-size: 1em;
+}
+
+.hora-fin {
+  display: inline-flex;
+  gap: 0.25em;
+  margin-left: 10px;
+  color: var(--color-menos);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.hora-separador {
+  font-style: italic;
+}
+
 .celda-horario {
   min-width: 100px;
   height: 46px;

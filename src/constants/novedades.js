@@ -9,7 +9,8 @@ const NOVEDADES = [
   'Ahora se pueden editar las materias después de creadas.',
   'Se agregan los créditos que vale cada materia y un contador global de créditos totales.',
   'Ahora puedes ver las horas en formato de 12 o 24 horas desde Ajustes (por defecto 12 horas).',
-  'Se agregan los temas Neobrutalismo noche y Vaporwave.'
+  'Se agregan los temas Neobrutalismo noche y Vaporwave.',
+  'La columna de horas ahora muestra la hora de inicio y de fin de cada bloque.'
 ];
 
 const NOVEDADES_STORAGE_KEY = 'horario-maker:novedades-fecha';
