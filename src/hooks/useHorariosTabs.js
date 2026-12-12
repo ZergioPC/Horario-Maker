@@ -149,7 +149,7 @@ const useHorariosTabs = () => {
     actualizarTab(tabActivo.id, (tab) => ({
       ...tab,
       idsEnTablero: tab.idsEnTablero.includes(id)
-        ? tab.idsEnTablero
+        ? tab.idsEnTablero.filter((pid) => pid !== id)
         : [...tab.idsEnTablero, id],
     }));
   };

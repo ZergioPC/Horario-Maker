@@ -400,14 +400,13 @@ aside {
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
 }
 
-.item-materia:hover:not(:disabled) {
+.item-materia:hover:not(.en-tablero) {
   background: var(--color-cielo);
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--color-borde);
 }
 
-.item-materia:disabled {
-  cursor: default;
+.item-materia.en-tablero {
   background: var(--color-lima);
   box-shadow: 1px 1px 0 var(--color-borde);
   transform: translate(2px, 2px);

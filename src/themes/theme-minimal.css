@@ -404,13 +404,13 @@
   transition: background 0.12s ease;
 }
 
-:root[data-estilo="minimal"] .item-materia:hover:not(:disabled) {
+:root[data-estilo="minimal"] .item-materia:hover:not(.en-tablero) {
   background: var(--superficie-hover);
   transform: none;
   box-shadow: none;
 }
 
-:root[data-estilo="minimal"] .item-materia:disabled {
+:root[data-estilo="minimal"] .item-materia.en-tablero {
   background: var(--superficie-hover);
   color: var(--color-menos);
   opacity: 1;

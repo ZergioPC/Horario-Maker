@@ -92,8 +92,8 @@ const HorarioList = ({ materias, idsEnTablero, onToggle, onEditar, onEliminar })
                   type="button"
                   className={`item-materia${enTablero ? " en-tablero" : ""}`}
                   onClick={()=>onToggle(materia.id)}
-                  disabled={enTablero}
-                  title={enTablero ? "Ya está en el tablero" : "Añadir al tablero"}
+                  aria-pressed={enTablero}
+                  title={enTablero ? "Quitar del tablero" : "Añadir al tablero"}
                 >
                   <span className="item-nombre">
                     <span

@@ -181,7 +181,7 @@
 :root[data-estilo="vaporwave"] .tab-flecha:hover,
 :root[data-estilo="vaporwave"] .tab-nueva:hover,
 :root[data-estilo="vaporwave"] .aside-acciones > button:hover,
-:root[data-estilo="vaporwave"] .item-materia:hover:not(:disabled),
+:root[data-estilo="vaporwave"] .item-materia:hover:not(.en-tablero),
 :root[data-estilo="vaporwave"] .item-menu:hover,
 :root[data-estilo="vaporwave"] .ajustes-boton:hover,
 :root[data-estilo="vaporwave"] .importar-archivo label:hover,
@@ -381,7 +381,7 @@
   gap: 3px;
 }
 
-:root[data-estilo="vaporwave"] .item-materia:disabled {
+:root[data-estilo="vaporwave"] .item-materia.en-tablero {
   background: #efe6f3;
   color: var(--color-menos);
   opacity: 1;

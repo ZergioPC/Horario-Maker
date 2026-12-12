@@ -62,9 +62,9 @@ function App() {
 
   const tabActivo = tabs.find((tab) => tab.id === tabActivoId) ?? tabs[0];
 
-  // En móvil el aside es una hoja inferior: al añadir una materia se cierra solo
-  // para dejar ver el horario. En escritorio el panel siempre está visible, así que
-  // cambiar el estado no tiene efecto visual.
+  // En móvil el aside es una hoja inferior: al añadir o quitar una materia se
+  // cierra solo para dejar ver el horario. En escritorio el panel siempre está
+  // visible, así que cambiar el estado no tiene efecto visual.
   const handleToggleMateria = (id) => {
     toggleEnTablero(id);
     setAsideAbierto(false);

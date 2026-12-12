@@ -105,16 +105,16 @@
 }
 
 /* La lista de materias se pinta con el color cielo al pasar el cursor y con
-   lima cuando está deshabilitada; sus etiquetas mantienen fondo oscuro. */
-:root[data-theme="neobrutalismo-noche"] .item-materia:hover:not(:disabled),
-:root[data-theme="neobrutalismo-noche"] .item-materia:disabled,
+   lima cuando está en el tablero; sus etiquetas mantienen fondo oscuro. */
+:root[data-theme="neobrutalismo-noche"] .item-materia:hover:not(.en-tablero),
+:root[data-theme="neobrutalismo-noche"] .item-materia.en-tablero,
 :root[data-theme="neobrutalismo-noche"] .item-materia:hover .item-horas,
-:root[data-theme="neobrutalismo-noche"] .item-materia:disabled .item-horas {
+:root[data-theme="neobrutalismo-noche"] .item-materia.en-tablero .item-horas {
   color: #101012;
 }
 
 :root[data-theme="neobrutalismo-noche"] .item-materia:hover .item-grupo,
-:root[data-theme="neobrutalismo-noche"] .item-materia:disabled .item-grupo {
+:root[data-theme="neobrutalismo-noche"] .item-materia.en-tablero .item-grupo {
   color: var(--color-texto);
 }
 
