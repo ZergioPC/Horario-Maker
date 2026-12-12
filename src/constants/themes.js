@@ -14,6 +14,12 @@ const TEMAS = [
     estilo: 'minimal',
   },
   {
+    id: 'vaporwave',
+    nombre: 'Vaporwave',
+    descripcion: 'Rosa y azul de los 70s/80s con estética de ventanas de Windows 95.',
+    estilo: 'vaporwave',
+  },
+  {
     id: 'default',
     nombre: 'Neobrutalismo',
     descripcion: 'El estilo neobrutalista original de Horario Maker.',
@@ -74,6 +80,26 @@ const ESTILOS_VISTA_TEMA = {
     '--tema-texto-transform': 'none',
     '--tema-fuente':
       'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+  },
+  vaporwave: {
+    '--tema-fondo': '#3f8fd4',
+    '--tema-superficie': '#f4eaf6',
+    '--tema-texto': '#1f1642',
+    '--tema-borde': '#3a2a66',
+    '--tema-borde-ancho': '2px',
+    '--tema-radio': '0px',
+    '--tema-primario': '#ffb8de',
+    '--tema-primario-texto': '#ffffff',
+    '--tema-acento': '#00aee8',
+    '--tema-sombra': '3px 3px 0 rgba(31, 22, 66, 0.45)',
+    '--tema-sombra-hover': '4px 4px 0 rgba(31, 22, 66, 0.5)',
+    '--tema-sombra-activo': '1px 1px 0 rgba(31, 22, 66, 0.45)',
+    '--tema-hover': 'translate(-1px, -1px)',
+    '--tema-activo': 'translate(1px, 1px)',
+    '--tema-nombre-fondo': 'linear-gradient(90deg, #1f4fa3 0%, #3fa9df 42%, #ff7fc5 100%)',
+    '--tema-nombre-borde-ancho': '0px',
+    '--tema-texto-transform': 'none',
+    '--tema-fuente': '"Tahoma", "MS Sans Serif", "Segoe UI", sans-serif',
   },
 };
 

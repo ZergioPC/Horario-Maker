@@ -1,0 +1,1006 @@
+/* Tema "Vaporwave 95": tonos rosados y azules 70s/80s con estética de
+   carpetas/ventanas de Windows 95. Se importa después de index.css. */
+
+/* ---------- Paleta ---------- */
+
+:root[data-theme="vaporwave"] {
+  --color-fondo: #3f8fcf;
+  --color-superficie: #f4eaf6;
+  --color-texto: #1f1642;
+  --color-borde: #3a2a66;
+  --color-menos: #5f5480;
+  --color-primario: #ffb8de;
+  --color-primario-oscuro: #ff8fca;
+  --color-acento: #00aee8;
+  --color-cielo: #d8f2ff;
+  --color-lima: #c8fbf1;
+  --color-fila-alternada: color-mix(in srgb, #6fb7ff 12%, transparent);
+  --color-conflicto: #e0467b;
+  --color-conflicto-fondo: #ffe3ee;
+  --color-conflicto-oscuro: #a82456;
+  --color-conflicto-calido: #ff9a5c;
+  --color-conflicto-borde: #f2a9c6;
+  --color-conflicto-brillo: rgba(224, 70, 123, 0.2);
+  --color-conflicto-brillo-calido: rgba(255, 154, 92, 0.2);
+  --color-ok: #1a9b7a;
+
+  /* Tokens Win95 / vaporwave. */
+  --superficie-suave: #d4d4d4;
+  --superficie-suave-2: #d1d1d1;
+  --superficie-dura: #3f3f3f;
+  --superficie-hover: #f9d8ec;
+  --borde-fuerte: #6a5a90;
+  --win95-claro: #fff7fd;
+  --win95-luz: #eadff3;
+  --win95-sombra: #8a7aa6;
+  --win95-oscuro: #3a2a66;
+  --titulo-gradiente: linear-gradient(90deg, #1f4fa3 0%, #3fa9df 42%, #ff7fc5 100%);
+  --titulo-texto: #ffffff;
+  --fondo-etiqueta: rgba(31, 22, 66, 0.08);
+  --tab-activa-fondo: #f9d8ec;
+  --tab-activa-borde: #6a5a90;
+  --hover-suave: rgba(31, 22, 66, 0.08);
+  --hover-medio: rgba(31, 22, 66, 0.14);
+  --seleccion: rgba(255, 143, 207, 0.35);
+  --scroll-thumb: #d6b8e0;
+  --scroll-thumb-hover: #ff9fd3;
+  --velo: rgba(20, 10, 45, 0.42);
+  --sombra-modal: 4px 4px 0 rgba(31, 22, 66, 0.45);
+  --sombra-lateral: 0 -2px 0 var(--win95-claro), 0 -4px 0 var(--win95-oscuro);
+  --sombra-toggle: 3px 3px 0 rgba(31, 22, 66, 0.45);
+  --boton-fondo: #e8dbef;
+  --boton-texto: #1f1642;
+  --boton-hover: #ffd4ea;
+
+  --btn-aceptar-fondo: #3fa9df;
+  --btn-aceptar-texto: #10203a;
+  --btn-aceptar-hover: #6bc6ef;
+  --btn-descartar-fondo: #e8dbef;
+  --btn-descartar-texto: #1f1642;
+  --btn-descartar-hover: #f6d2e8;
+  --btn-borrar-fondo: #e0467b;
+  --btn-borrar-texto: #ffffff;
+  --btn-borrar-hover: #c93568;
+}
+
+/* ---------- Estructura y componentes ---------- */
+
+:root[data-estilo="vaporwave"] {
+  --fuente: "Tahoma", "MS Sans Serif", "Segoe UI", sans-serif;
+  --fuente-titulo: "Tahoma", "MS Sans Serif", "Segoe UI", sans-serif;
+
+  /* Borde base plano; el relieve Win95 se añade por componente. */
+  --borde: 2px solid var(--color-borde);
+  --borde-grueso: 2px solid var(--color-borde);
+  --sombra: 4px 4px 0 rgba(31, 22, 66, 0.35);
+  --sombra-sm: 2px 2px 0 rgba(31, 22, 66, 0.3);
+  --grosor-scroll: 16px;
+
+  --radio: 0px;
+  --radio-sm: 10px;
+}
+
+:root[data-estilo="vaporwave"] body {
+  font-weight: 400;
+  background-color: var(--color-fondo);
+  background-image:
+    linear-gradient(
+      180deg,
+      #163a7a 0%,
+      #3f8fd4 26%,
+      #79caea 44%,
+      #f2a7d8 70%,
+      #ff7fbe 100%
+    );
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+:root[data-estilo="vaporwave"] ::selection {
+  background: var(--seleccion);
+  color: var(--color-texto);
+}
+
+:root[data-estilo="vaporwave"],
+:root[data-estilo="vaporwave"] * {
+  scrollbar-color: var(--scroll-thumb) var(--superficie-suave);
+}
+
+:root[data-estilo="vaporwave"] ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-estilo="vaporwave"] ::-webkit-scrollbar-track {
+  background:
+    linear-gradient(45deg, #ddd0e8 25%, transparent 25%) -2px 0 / 4px 4px,
+    linear-gradient(-45deg, #ddd0e8 25%, transparent 25%) -2px 0 / 4px 4px,
+    linear-gradient(45deg, transparent 75%, #ddd0e8 75%) / 4px 4px,
+    linear-gradient(-45deg, transparent 75%, #ddd0e8 75%) / 4px 4px,
+    #efe6f5;
+}
+
+:root[data-estilo="vaporwave"] ::-webkit-scrollbar-thumb {
+  background: var(--boton-fondo);
+  border-top: 2px solid var(--win95-claro);
+  border-left: 2px solid var(--win95-claro);
+  border-right: 2px solid var(--win95-oscuro);
+  border-bottom: 2px solid var(--win95-oscuro);
+}
+
+:root[data-estilo="vaporwave"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--superficie-hover);
+}
+
+:root[data-estilo="vaporwave"] ::-webkit-scrollbar-corner {
+  background: var(--superficie-suave);
+}
+
+/* ---------- Relieve Win95 reutilizable ---------- */
+
+:root[data-estilo="vaporwave"] header,
+:root[data-estilo="vaporwave"] aside,
+:root[data-estilo="vaporwave"] main,
+:root[data-estilo="vaporwave"] .modal,
+:root[data-estilo="vaporwave"] .inicio-card {
+  border-top: 2px solid var(--win95-claro);
+  border-left: 2px solid var(--win95-claro);
+  border-right: 2px solid var(--win95-oscuro);
+  border-bottom: 2px solid var(--win95-oscuro);
+  box-shadow: 2px 2px 0 rgba(31, 22, 66, 0.5);
+  border-radius: 0;
+}
+
+:root[data-estilo="vaporwave"] .header-icono,
+:root[data-estilo="vaporwave"] .tab-flecha,
+:root[data-estilo="vaporwave"] .tab-horario,
+:root[data-estilo="vaporwave"] .tab-nueva,
+:root[data-estilo="vaporwave"] .aside-acciones > button,
+:root[data-estilo="vaporwave"] .item-materia,
+:root[data-estilo="vaporwave"] .item-menu,
+:root[data-estilo="vaporwave"] .ajustes-boton,
+:root[data-estilo="vaporwave"] .importar-archivo label,
+:root[data-estilo="vaporwave"] .inicio-boton,
+:root[data-estilo="vaporwave"] .theme-picker-opcion,
+:root[data-estilo="vaporwave"] .modal-contenido > button,
+:root[data-estilo="vaporwave"] .modal-contenido form > button,
+:root[data-estilo="vaporwave"] .acciones-edicion button,
+:root[data-estilo="vaporwave"] .modal-cerrar,
+:root[data-estilo="vaporwave"] .aside-cerrar {
+  border-top: 2px solid var(--win95-claro);
+  border-left: 2px solid var(--win95-claro);
+  border-right: 2px solid var(--win95-oscuro);
+  border-bottom: 2px solid var(--win95-oscuro);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.45);
+  background: var(--boton-fondo);
+  color: var(--boton-texto);
+}
+
+:root[data-estilo="vaporwave"] .header-icono:hover,
+:root[data-estilo="vaporwave"] .tab-flecha:hover,
+:root[data-estilo="vaporwave"] .tab-nueva:hover,
+:root[data-estilo="vaporwave"] .aside-acciones > button:hover,
+:root[data-estilo="vaporwave"] .item-materia:hover:not(:disabled),
+:root[data-estilo="vaporwave"] .item-menu:hover,
+:root[data-estilo="vaporwave"] .ajustes-boton:hover,
+:root[data-estilo="vaporwave"] .importar-archivo label:hover,
+:root[data-estilo="vaporwave"] .inicio-boton:hover,
+:root[data-estilo="vaporwave"] .modal-contenido > button:hover,
+:root[data-estilo="vaporwave"] .modal-contenido form > button:hover,
+:root[data-estilo="vaporwave"] .acciones-edicion button:hover,
+:root[data-estilo="vaporwave"] .modal-cerrar:hover,
+:root[data-estilo="vaporwave"] .aside-cerrar:hover {
+  background: var(--superficie-hover);
+  color: var(--boton-texto);
+  transform: none;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.45);
+}
+
+:root[data-estilo="vaporwave"] .header-icono:active,
+:root[data-estilo="vaporwave"] .tab-flecha:active,
+:root[data-estilo="vaporwave"] .tab-nueva:active,
+:root[data-estilo="vaporwave"] .aside-acciones > button:active,
+:root[data-estilo="vaporwave"] .item-menu:active,
+:root[data-estilo="vaporwave"] .ajustes-boton:active,
+:root[data-estilo="vaporwave"] .inicio-boton:active,
+:root[data-estilo="vaporwave"] .modal-contenido > button:active,
+:root[data-estilo="vaporwave"] .modal-contenido form > button:active,
+:root[data-estilo="vaporwave"] .acciones-edicion button:active,
+:root[data-estilo="vaporwave"] .modal-cerrar:active,
+:root[data-estilo="vaporwave"] .aside-cerrar:active {
+  border-top: 2px solid var(--win95-oscuro);
+  border-left: 2px solid var(--win95-oscuro);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+:root[data-estilo="vaporwave"] .modal-contenido .campo input,
+:root[data-estilo="vaporwave"] .ajustes-select,
+:root[data-estilo="vaporwave"] .importar textarea {
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  border-radius: 0;
+  background: #fffafd;
+  color: var(--color-texto);
+  box-shadow: inset 1px 1px 0 var(--win95-oscuro);
+}
+
+:root[data-estilo="vaporwave"] .modal-contenido .campo input:focus,
+:root[data-estilo="vaporwave"] .importar textarea:focus,
+:root[data-estilo="vaporwave"] .ajustes-select:focus {
+  outline: 2px dotted var(--color-acento);
+  outline-offset: 1px;
+}
+
+/* ---------- Cabecera ---------- */
+
+:root[data-estilo="vaporwave"] header {
+  background: var(--superficie-suave-2);
+  padding: 6px 8px 6px 10px;
+  gap: 10px;
+}
+
+:root[data-estilo="vaporwave"] .horario-logo {
+  box-shadow: 2px 2px 0px var(--superficie-dura);
+}
+
+:root[data-estilo="vaporwave"] .header-botones {
+  gap: 6px;
+}
+
+:root[data-estilo="vaporwave"] .header-icono {
+  width: 30px;
+  height: 30px;
+  font-size: 0.95rem;
+  padding: 0;
+}
+
+/* ---------- Pestañas (carpetas) ---------- */
+
+:root[data-estilo="vaporwave"] .tabs-horarios {
+  gap: 10px;
+  margin-bottom: 0px;
+}
+
+:root[data-estilo="vaporwave"] .tabs-scroll {
+  gap: 4px;
+  padding-bottom: 5px;
+  align-items: flex-end;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario {
+  background: var(--superficie-suave);
+  box-shadow: none;
+  margin-bottom: -2px;
+  opacity: 50%;
+  position: relative;
+  border-radius: var(--radio-sm) var(--radio-sm) 0 0;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario:hover {
+  opacity: 70%;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario.activa {
+  background: var(--color-superficie);
+  transform: none;
+  opacity: 100%;
+  z-index: 1;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario button {
+  color: var(--color-texto);
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario .tab-nombre {
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario .tab-cerrar {
+  border-left: 1px solid var(--win95-sombra);
+  padding: 6px 8px;
+}
+
+:root[data-estilo="vaporwave"] .tab-horario .tab-cerrar:hover:not(:disabled),
+:root[data-estilo="vaporwave"] .tab-horario.activa .tab-cerrar:hover:not(:disabled) {
+  background: #ffb3c9;
+  color: #7a1038;
+}
+
+:root[data-estilo="vaporwave"] .tab-nueva {
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  align-self: center;
+  border-radius: var(--radio-sm) var(--radio-sm) 0 0;
+}
+
+:root[data-estilo="vaporwave"] .tab-flecha {
+  padding: 4px 8px;
+  font-size: 1rem;
+  align-self: center;
+  border-radius: var(--radio-sm) var(--radio-sm) 0 0;
+}
+
+/* ---------- Panel lateral ---------- */
+
+:root[data-estilo="vaporwave"] aside {
+  background: var(--superficie-suave-2);
+  padding: 0;
+  gap: 0;
+}
+
+:root[data-estilo="vaporwave"] .aside-contenido {
+  padding: 10px;
+  gap: 10px;
+}
+
+:root[data-estilo="vaporwave"] .aside-acciones {
+  gap: 8px;
+}
+
+:root[data-estilo="vaporwave"] .aside-acciones > button {
+  padding: 8px 12px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-estilo="vaporwave"] .creditos-total {
+  background: #fffafd;
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  box-shadow: inset 1px 1px 0 var(--win95-oscuro);
+  color: var(--color-menos);
+  font-weight: 700;
+  padding: 4px 10px 5px 8px;
+}
+
+:root[data-estilo="vaporwave"] .creditos-total-numero {
+  color: var(--color-texto);
+}
+
+:root[data-estilo="vaporwave"] .lista-materias {
+  gap: 6px;
+}
+
+:root[data-estilo="vaporwave"] .item-materia {
+  background: #fbf4fa;
+  padding: 7px 8px;
+  gap: 3px;
+}
+
+:root[data-estilo="vaporwave"] .item-materia:disabled {
+  background: #efe6f3;
+  color: var(--color-menos);
+  opacity: 1;
+  transform: none;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.25);
+}
+
+:root[data-estilo="vaporwave"] .item-materia .item-grupo {
+  background: var(--fondo-etiqueta);
+  border: 1px solid #cdbbd8;
+  color: var(--color-menos);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-estilo="vaporwave"] .item-color {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--win95-oscuro);
+  border-radius: 0;
+}
+
+:root[data-estilo="vaporwave"] .item-menu {
+  padding: 6px 8px;
+  font-size: 1rem;
+}
+
+/* ---------- Zona principal / tabla ---------- */
+
+:root[data-estilo="vaporwave"] main {
+  background: var(--superficie-suave-2);
+  padding: 10px;
+}
+
+:root[data-estilo="vaporwave"] .tabla-scroll {
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  background: #fffafd;
+}
+
+:root[data-estilo="vaporwave"] .tabla-horario th,
+:root[data-estilo="vaporwave"] .tabla-horario td {
+  border: 1px solid #cbb9d8;
+}
+
+:root[data-estilo="vaporwave"] .tabla-horario thead th {
+  background: linear-gradient(180deg, #dff4ff 0%, #c7e8fb 100%);
+  color: #1f3f6a;
+  font-family: var(--fuente);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-estilo="vaporwave"] .tabla-horario thead .celda-hora {
+  background: linear-gradient(180deg, #ffd9ef 0%, #ffbde0 100%);
+  color: #5a1f4a;
+}
+
+:root[data-estilo="vaporwave"] .celda-hora {
+  background: #f7eef8;
+  color: #4a3d66;
+  font-weight: 700;
+}
+
+:root[data-estilo="vaporwave"] .celda-horario.conflicto {
+  background-color: var(--color-conflicto-fondo);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(224, 70, 123, 0.12) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+:root[data-estilo="vaporwave"] .item-horario {
+  background: color-mix(
+    in srgb,
+    var(--item-color, var(--color-primario)) 28%,
+    #fffafd
+  );
+  border-top: 2px solid color-mix(in srgb, var(--item-color, var(--color-primario)) 25%, white);
+  border-left: 2px solid color-mix(in srgb, var(--item-color, var(--color-primario)) 25%, white);
+  border-right: 2px solid color-mix(in srgb, var(--item-color, var(--color-primario)) 55%, #5a3a6a);
+  border-bottom: 2px solid color-mix(in srgb, var(--item-color, var(--color-primario)) 55%, #5a3a6a);
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.25);
+  color: #1f1642;
+  font-weight: 700;
+  text-shadow: none;
+  text-transform: none;
+  margin: 3px;
+  padding: 3px 5px;
+}
+
+:root[data-estilo="vaporwave"] .item-horario .item-texto span:last-child {
+  color: #4e3f68;
+  opacity: 1;
+}
+
+:root[data-estilo="vaporwave"] .item-horario.conflicto {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffbfd8 0 10px,
+    #ffd7b8 10px 20px
+  );
+  border-color: #d46a93;
+  color: #7a163f;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.25);
+  animation: none;
+}
+
+:root[data-estilo="vaporwave"] .item-quitar {
+  color: #4e3f68;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+:root[data-estilo="vaporwave"] .item-quitar:hover {
+  background: #ffd4ea;
+  border-color: #c98db0;
+  color: #7a163f;
+}
+
+/* ---------- Modales (ventanas) ---------- */
+
+:root[data-estilo="vaporwave"] .modal-fondo {
+  background:
+    linear-gradient(rgba(20, 10, 45, 0.18), rgba(20, 10, 45, 0.18)),
+    var(--velo);
+}
+
+:root[data-estilo="vaporwave"] .modal {
+  background: var(--color-superficie);
+}
+
+:root[data-estilo="vaporwave"] .modal-cabecera {
+  background: var(--titulo-gradiente);
+  border-bottom: 2px solid var(--win95-oscuro);
+  padding: 6px 8px;
+}
+
+:root[data-estilo="vaporwave"] .modal-cabecera h2 {
+  color: var(--titulo-texto);
+  font-family: var(--fuente);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+:root[data-estilo="vaporwave"] .modal-cerrar {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+:root[data-estilo="vaporwave"] .modal-contenido {
+  padding: 16px;
+}
+
+:root[data-estilo="vaporwave"] .modal-contenido .campo label {
+  color: var(--color-texto);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-estilo="vaporwave"] fieldset {
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  padding: 10px;
+  margin-bottom: 16px;
+}
+
+:root[data-estilo="vaporwave"] legend {
+  background: var(--color-superficie);
+  border: 0;
+  color: var(--color-texto);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: none;
+  padding: 0 6px;
+  margin-bottom: 0;
+}
+
+:root[data-estilo="vaporwave"] .campo-color {
+  border: 0;
+  padding: 0;
+}
+
+:root[data-estilo="vaporwave"] .opcion-color {
+  border: 2px solid transparent;
+  padding: 4px;
+}
+
+:root[data-estilo="vaporwave"] .opcion-color.seleccionado {
+  background: #e9ddf4;
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  box-shadow: none;
+}
+
+:root[data-estilo="vaporwave"] .muestra-color {
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid var(--win95-claro);
+  border-left: 2px solid var(--win95-claro);
+  border-right: 2px solid var(--win95-oscuro);
+  border-bottom: 2px solid var(--win95-oscuro);
+  box-shadow: none;
+}
+
+:root[data-estilo="vaporwave"] .opcion-color.seleccionado .muestra-color {
+  box-shadow: none;
+}
+
+:root[data-estilo="vaporwave"] .opcion-color input:focus-visible + .muestra-color {
+  outline: 2px dotted var(--color-acento);
+  outline-offset: 2px;
+}
+
+:root[data-estilo="vaporwave"] .matriz-scroll {
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  background: #fffafd;
+}
+
+:root[data-estilo="vaporwave"] .matriz th,
+:root[data-estilo="vaporwave"] .matriz td {
+  border: 1px solid #cbb9d8;
+}
+
+:root[data-estilo="vaporwave"] .matriz thead th,
+:root[data-estilo="vaporwave"] .matriz tbody th {
+  background: #efe6f5;
+  color: #3f3360;
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-estilo="vaporwave"] .casilla input {
+  accent-color: #ff69b4;
+}
+
+:root[data-estilo="vaporwave"] .modal-contenido > button,
+:root[data-estilo="vaporwave"] .modal-contenido form > button {
+  padding: 8px 16px;
+  font-weight: 700;
+  text-transform: none;
+  min-width: 110px;
+}
+
+:root[data-estilo="vaporwave"] .error {
+  background: var(--color-conflicto-fondo);
+  color: var(--color-conflicto-oscuro);
+  border: 1px solid #e3a8bf;
+  border-radius: 0;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* ---------- Acerca de / enlaces ---------- */
+
+:root[data-estilo="vaporwave"] .about-descripcion h1 {
+  font-family: var(--fuente);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion a {
+  color: #1a4f9c;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  font-weight: 700;
+  text-decoration: underline;
+  display: inline;
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion a:hover {
+  color: #d12a7a;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion .about-link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 14px;
+  min-height: 140px;
+  text-align: center;
+  text-decoration: none;
+  background: #fbf4fa;
+  color: var(--color-texto);
+  border-top: 2px solid var(--win95-claro);
+  border-left: 2px solid var(--win95-claro);
+  border-right: 2px solid var(--win95-oscuro);
+  border-bottom: 2px solid var(--win95-oscuro);
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.35);
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion .about-link-card:hover {
+  background: #ffe8f4;
+  color: var(--color-texto);
+  transform: none;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.35);
+  text-decoration: none;
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion .about-link-card:active {
+  border-top: 2px solid var(--win95-oscuro);
+  border-left: 2px solid var(--win95-oscuro);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  transform: translate(1px, 1px);
+}
+
+:root[data-estilo="vaporwave"] .about-link-titulo {
+  text-transform: none;
+  font-weight: 700;
+}
+
+:root[data-estilo="vaporwave"] .about-link-texto {
+  color: var(--color-menos);
+  font-weight: 400;
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion .about-link-card--kofi {
+  background: #fff1f7;
+}
+
+:root[data-estilo="vaporwave"] .about-descripcion .about-link-card--kofi:hover {
+  background: #ffe3ef;
+}
+
+:root[data-estilo="vaporwave"] .novedades-fecha {
+  text-transform: none;
+  font-weight: 700;
+}
+
+/* ---------- Pantalla de inicio ---------- */
+
+:root[data-estilo="vaporwave"] .inicio {
+  background-image:
+    linear-gradient(
+      180deg,
+      #163a7a 0%,
+      #3f8fd4 26%,
+      #79caea 44%,
+      #f2a7d8 70%,
+      #ff7fbe 100%
+    );
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+:root[data-estilo="vaporwave"] .inicio-card {
+  background: var(--color-superficie);
+  padding: 0;
+  overflow: hidden;
+}
+
+:root[data-estilo="vaporwave"] .inicio-marca {
+  background: var(--titulo-gradiente);
+  color: var(--titulo-texto);
+  padding: 24px 24px 20px;
+  margin-bottom: 0;
+  border-bottom: 2px solid var(--win95-oscuro);
+}
+
+:root[data-estilo="vaporwave"] .inicio-app {
+  color: #ffffff;
+  font-family: var(--fuente);
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  text-shadow: 2px 2px 0 rgba(31, 22, 66, 0.35);
+}
+
+:root[data-estilo="vaporwave"] .inicio-autor,
+:root[data-estilo="vaporwave"] .inicio-lema {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-estilo="vaporwave"] .inicio-acciones {
+  padding: 20px;
+  background: var(--color-superficie);
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton {
+  background: #fbf4fa;
+  padding: 12px 14px;
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-principal {
+  background: linear-gradient(180deg, #ffe0f1 0%, #ffbde0 100%);
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-principal:hover {
+  background: linear-gradient(180deg, #fff0f8 0%, #ffd0ea 100%);
+  transform: none;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.45);
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-principal:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-icono {
+  background: #efe6f5;
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+  border-radius: 0;
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-titulo {
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-descripcion {
+  color: var(--color-menos);
+  font-weight: 400;
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-principal .inicio-boton-descripcion {
+  color: #5f4f7a;
+  opacity: 1;
+}
+
+:root[data-estilo="vaporwave"] .inicio-boton-flecha {
+  background: linear-gradient(180deg, #5dc8f0 0%, #2e8fd0 100%);
+  color: #ffffff;
+  border-top: 2px solid #bdeaff;
+  border-left: 2px solid #bdeaff;
+  border-right: 2px solid #1a4f8a;
+  border-bottom: 2px solid #1a4f8a;
+  border-radius: 0;
+}
+
+:root[data-estilo="vaporwave"] .inicio-aviso {
+  margin: 0;
+  padding: 0 20px 18px;
+  background: var(--color-superficie);
+  color: var(--color-menos);
+}
+
+/* ---------- Ajustes / importador / selector ---------- */
+
+:root[data-estilo="vaporwave"] .ajustes-seccion-titulo {
+  font-family: var(--fuente);
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-estilo="vaporwave"] .ajustes-boton,
+:root[data-estilo="vaporwave"] .importar-archivo label {
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root[data-estilo="vaporwave"] .ajustes-select:hover {
+  background: #fffafd;
+}
+
+:root[data-estilo="vaporwave"] .importar-enlace {
+  color: #1a4f9c;
+}
+
+:root[data-estilo="vaporwave"] .importar-enlace:hover {
+  background: transparent;
+  color: #d12a7a;
+}
+
+:root[data-estilo="vaporwave"] .importar-bloque,
+:root[data-estilo="vaporwave"] .importar-exito {
+  border-top: 2px solid var(--win95-sombra);
+  border-left: 2px solid var(--win95-sombra);
+  border-right: 2px solid var(--win95-claro);
+  border-bottom: 2px solid var(--win95-claro);
+}
+
+:root[data-estilo="vaporwave"] .importar-bloque-aviso {
+  background: #e6f6ff;
+}
+
+:root[data-estilo="vaporwave"] .importar-bloque-error {
+  background: var(--color-conflicto-fondo);
+}
+
+:root[data-estilo="vaporwave"] .importar-exito {
+  background: #ddfbf4;
+}
+
+:root[data-estilo="vaporwave"] .importar-bloque-titulo {
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:root[data-estilo="vaporwave"] .theme-picker-opcion {
+  background: #fbf4fa;
+  min-height: 84px;
+}
+
+:root[data-estilo="vaporwave"] .theme-picker-opcion:hover {
+  background: #ffeaf5;
+  transform: none;
+  filter: none;
+  box-shadow: 1px 1px 0 rgba(31, 22, 66, 0.45);
+}
+
+:root[data-estilo="vaporwave"] .theme-picker-opcion:active {
+  transform: translate(1px, 1px);
+}
+
+:root[data-estilo="vaporwave"] .theme-picker-opcion[aria-pressed="true"] {
+  outline: 2px dotted var(--color-acento);
+  outline-offset: 3px;
+  background: #ffe3f1;
+}
+
+:root[data-estilo="vaporwave"] .theme-picker-nombre {
+  font-family: var(--fuente);
+  font-weight: 700;
+}
+
+:root[data-estilo="vaporwave"] .theme-picker-actual {
+  color: #5f4f7a;
+  opacity: 1;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 900px) {
+  :root[data-estilo="vaporwave"] .aside-toggle {
+    background: linear-gradient(180deg, #ffd9ef 0%, #ffb8de 100%);
+    color: var(--color-texto);
+    border-top: 2px solid var(--win95-claro);
+    border-left: 2px solid var(--win95-claro);
+    border-right: 2px solid var(--win95-oscuro);
+    border-bottom: 2px solid var(--win95-oscuro);
+    border-radius: 0;
+    box-shadow: var(--sombra-toggle);
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  :root[data-estilo="vaporwave"] aside {
+    border-radius: 0;
+    box-shadow: 0 -2px 0 var(--win95-claro), 4px 4px 0 rgba(31, 22, 66, 0.35);
+  }
+
+  :root[data-estilo="vaporwave"] .aside-manija {
+    background: var(--titulo-gradiente);
+    border-bottom: 2px solid var(--win95-oscuro);
+  }
+
+  :root[data-estilo="vaporwave"] .manija-linea {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(31, 22, 66, 0.3);
+    border-radius: 0;
+    height: 5px;
+  }
+
+  :root[data-estilo="vaporwave"] .aside-fade {
+    background: linear-gradient(to top, var(--color-superficie), transparent);
+  }
+
+  :root[data-estilo="vaporwave"] .inicio-card {
+    padding: 0;
+  }
+
+  :root[data-estilo="vaporwave"] .modal {
+    box-shadow: 4px 4px 0 rgba(31, 22, 66, 0.45);
+  }
+}
+
+/* ---------- Exportación ---------- */
+
+:root[data-estilo="vaporwave"] .horario-export .item-horario.conflicto {
+  animation: none;
+}
+
+:root[data-estilo="vaporwave"] .horario-export-app,
+:root[data-estilo="vaporwave"] .horario-export-nombre {
+  font-family: var(--fuente);
+  font-weight: 700;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-estilo="vaporwave"] .theme-picker-opcion,
+  :root[data-estilo="vaporwave"] .inicio-marca,
+  :root[data-estilo="vaporwave"] .inicio-acciones,
+  :root[data-estilo="vaporwave"] .inicio-aviso {
+    animation: none;
+  }
+}
