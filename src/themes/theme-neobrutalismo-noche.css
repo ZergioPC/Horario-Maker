@@ -1,0 +1,181 @@
+/* Neobrutalismo modo noche: los bloques, bordes duros y sombras del tema
+   original sobre una paleta oscura. El tema "default" vive en index.css; aquí
+   solo se sobrescriben los colores y los puntos donde el CSS base usa tonos
+   claros (inputs, celdas de hora, scrollbars, fondos de tarjetas...). */
+
+:root[data-theme="neobrutalismo-noche"] {
+  --color-fondo: #0f0f12;
+  --color-superficie: #1a1a1f;
+  --color-texto: #f4efe3;
+  --color-borde: #f4efe3;
+  --color-menos: #a7a29a;
+  --color-primario: #ffd93d;
+  --color-primario-oscuro: #f0b400;
+  --color-acento: #ff5c8a;
+  --color-cielo: #57ccdf;
+  --color-lima: #b9f260;
+  --color-fila-alternada: color-mix(in srgb, var(--color-texto) 8%, transparent);
+  --color-conflicto: #ff5f57;
+  --color-conflicto-fondo: #3a1c19;
+  --color-conflicto-oscuro: #ff9187;
+  --color-conflicto-calido: #ff9f1c;
+  --color-conflicto-borde: #ffd93d;
+  --color-conflicto-brillo: rgba(255, 95, 87, 0.85);
+  --color-conflicto-brillo-calido: rgba(255, 159, 28, 0.8);
+  --color-ok: #6ee7a0;
+
+  --btn-aceptar-fondo: #57ccdf;
+  --btn-aceptar-texto: #101012;
+  --btn-aceptar-hover: #7ddceb;
+  --btn-descartar-fondo: #2a2a31;
+  --btn-descartar-texto: var(--color-texto);
+  --btn-descartar-hover: #35353e;
+  --btn-borrar-fondo: var(--color-conflicto);
+  --btn-borrar-texto: #ffffff;
+  --btn-borrar-hover: var(--color-conflicto-oscuro);
+}
+
+/* ---------- Fondo, selección y barras de desplazamiento ---------- */
+
+:root[data-theme="neobrutalismo-noche"] * {
+  scrollbar-color: var(--color-primario) #26262d;
+}
+
+:root[data-theme="neobrutalismo-noche"] ::-webkit-scrollbar-track,
+:root[data-theme="neobrutalismo-noche"] ::-webkit-scrollbar-corner {
+  background: #26262d;
+}
+
+:root[data-theme="neobrutalismo-noche"] ::-webkit-scrollbar-thumb {
+  background: var(--color-primario);
+  border: 2px solid var(--color-borde);
+}
+
+:root[data-theme="neobrutalismo-noche"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lima);
+}
+
+:root[data-theme="neobrutalismo-noche"] body,
+:root[data-theme="neobrutalismo-noche"] .inicio {
+  background-image: radial-gradient(
+    rgba(244, 239, 227, 0.14) 1.5px,
+    transparent 1.5px
+  );
+}
+
+:root[data-theme="neobrutalismo-noche"] ::selection {
+  background: var(--color-primario);
+  color: #101012;
+}
+
+/* ---------- Texto oscuro sobre los bloques de color ---------- */
+
+:root[data-theme="neobrutalismo-noche"] .header-icono:hover,
+:root[data-theme="neobrutalismo-noche"] .tab-flecha:hover,
+:root[data-theme="neobrutalismo-noche"] .tab-horario.activa,
+:root[data-theme="neobrutalismo-noche"] .tab-horario.activa .tab-nombre,
+:root[data-theme="neobrutalismo-noche"] .tab-horario.activa .tab-cerrar,
+:root[data-theme="neobrutalismo-noche"] .tab-horario.activa button,
+:root[data-theme="neobrutalismo-noche"] .tab-nueva,
+:root[data-theme="neobrutalismo-noche"] .aside-acciones > button,
+:root[data-theme="neobrutalismo-noche"] .item-menu:hover,
+:root[data-theme="neobrutalismo-noche"] .tabla-horario thead th,
+:root[data-theme="neobrutalismo-noche"] .modal-cabecera,
+:root[data-theme="neobrutalismo-noche"] fieldset legend,
+:root[data-theme="neobrutalismo-noche"] .matriz thead th,
+:root[data-theme="neobrutalismo-noche"] .modal-contenido > button,
+:root[data-theme="neobrutalismo-noche"] .modal-contenido form > button,
+:root[data-theme="neobrutalismo-noche"] .about-descripcion a:not(.about-link-card),
+:root[data-theme="neobrutalismo-noche"] .about-descripcion .about-link-card:not(.about-link-card--kofi):hover,
+:root[data-theme="neobrutalismo-noche"] .inicio-boton:hover,
+:root[data-theme="neobrutalismo-noche"] .inicio-boton-principal,
+:root[data-theme="neobrutalismo-noche"] .ajustes-select:hover,
+:root[data-theme="neobrutalismo-noche"] .ajustes-boton,
+:root[data-theme="neobrutalismo-noche"] .aside-toggle,
+:root[data-theme="neobrutalismo-noche"] .importar-bloque-autorelleno,
+:root[data-theme="neobrutalismo-noche"] .importar-bloque-aviso,
+:root[data-theme="neobrutalismo-noche"] .importar-exito,
+:root[data-theme="neobrutalismo-noche"] .importar-archivo input[type="file"]:hover + label,
+:root[data-theme="neobrutalismo-noche"] .importar button[type="submit"]:disabled {
+  color: #101012;
+}
+
+:root[data-theme="neobrutalismo-noche"] .inicio-boton:hover .inicio-boton-descripcion {
+  color: inherit;
+}
+
+/* La lista de materias se pinta con el color cielo al pasar el cursor y con
+   lima cuando está deshabilitada; sus etiquetas mantienen fondo oscuro. */
+:root[data-theme="neobrutalismo-noche"] .item-materia:hover:not(:disabled),
+:root[data-theme="neobrutalismo-noche"] .item-materia:disabled,
+:root[data-theme="neobrutalismo-noche"] .item-materia:hover .item-horas,
+:root[data-theme="neobrutalismo-noche"] .item-materia:disabled .item-horas {
+  color: #101012;
+}
+
+:root[data-theme="neobrutalismo-noche"] .item-materia:hover .item-grupo,
+:root[data-theme="neobrutalismo-noche"] .item-materia:disabled .item-grupo {
+  color: var(--color-texto);
+}
+
+/* ---------- Hovers que usaban el borde claro como fondo ---------- */
+
+:root[data-theme="neobrutalismo-noche"] .tab-horario .tab-cerrar:hover:not(:disabled),
+:root[data-theme="neobrutalismo-noche"] .tab-horario.activa .tab-cerrar:hover:not(:disabled) {
+  background: var(--color-primario);
+  color: #101012;
+}
+
+:root[data-theme="neobrutalismo-noche"] .item-quitar:hover {
+  background: var(--color-fondo);
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+:root[data-theme="neobrutalismo-noche"] .about-descripcion a:not(.about-link-card):hover,
+:root[data-theme="neobrutalismo-noche"] .importar-enlace:hover {
+  color: #101012;
+}
+
+/* ---------- Tablas y celdas con fondos claros ---------- */
+
+:root[data-theme="neobrutalismo-noche"] .aviso-horas,
+:root[data-theme="neobrutalismo-noche"] .celda-hora,
+:root[data-theme="neobrutalismo-noche"] .matriz tbody th {
+  background: #3a3214;
+  color: var(--color-texto);
+}
+
+:root[data-theme="neobrutalismo-noche"] .tabla-horario thead .celda-hora {
+  background: var(--color-primario);
+  color: #101012;
+}
+
+/* ---------- Formularios, modales y tarjetas ---------- */
+
+:root[data-theme="neobrutalismo-noche"] .modal-fondo {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+:root[data-theme="neobrutalismo-noche"] .modal-cerrar {
+  color: var(--color-texto);
+}
+
+:root[data-theme="neobrutalismo-noche"] .modal-contenido .campo input,
+:root[data-theme="neobrutalismo-noche"] .importar textarea {
+  background: #101014;
+  color: var(--color-texto);
+}
+
+:root[data-theme="neobrutalismo-noche"] .about-descripcion .about-link-card--kofi {
+  background: #241419;
+}
+
+:root[data-theme="neobrutalismo-noche"] .about-descripcion .about-link-card--kofi:hover {
+  background: #331c23;
+}
+
+/* El logotipo de GitHub es negro con fondo transparente. */
+:root[data-theme="neobrutalismo-noche"] .about-descripcion .about-link-card img[alt="GitHub"] {
+  filter: invert(1);
+}

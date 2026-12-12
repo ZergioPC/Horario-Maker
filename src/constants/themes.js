@@ -14,15 +14,21 @@ const TEMAS = [
     estilo: 'minimal',
   },
   {
+    id: 'default',
+    nombre: 'Neobrutalismo dia',
+    descripcion: 'El estilo neobrutalista original de Horario Maker.',
+  },
+  {
+    id: 'neobrutalismo-noche',
+    nombre: 'Neobrutalismo noche',
+    descripcion: 'Neobrutalismo de bloques duros y colores vivos sobre fondo oscuro.',
+    estilo: 'neobrutalismo',
+  },
+  {
     id: 'vaporwave',
     nombre: 'Vaporwave',
     descripcion: 'Rosa y azul de los 70s/80s con estética de ventanas de Windows 95.',
     estilo: 'vaporwave',
-  },
-  {
-    id: 'default',
-    nombre: 'Neobrutalismo',
-    descripcion: 'El estilo neobrutalista original de Horario Maker.',
   }
 ];
 
@@ -80,6 +86,24 @@ const ESTILOS_VISTA_TEMA = {
     '--tema-texto-transform': 'none',
     '--tema-fuente':
       'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+  },
+  'neobrutalismo-noche': {
+    '--tema-fondo': '#0f0f12',
+    '--tema-superficie': '#1a1a1f',
+    '--tema-texto': '#f4efe3',
+    '--tema-borde': '#f4efe3',
+    '--tema-primario': '#ffd93d',
+    '--tema-primario-texto': '#101012',
+    '--tema-acento': '#ff5c8a',
+    '--tema-sombra': '4px 4px 0 #f4efe3',
+    '--tema-sombra-hover': '6px 6px 0 #f4efe3',
+    '--tema-sombra-activo': '1px 1px 0 #f4efe3',
+    '--tema-hover': 'translate(-2px, -2px)',
+    '--tema-activo': 'translate(2px, 2px)',
+    '--tema-nombre-fondo': '#ffd93d',
+    '--tema-nombre-borde-ancho': '2px',
+    '--tema-texto-transform': 'uppercase',
+    '--tema-fuente': '"Archivo Black", "Space Grotesk", system-ui, sans-serif',
   },
   vaporwave: {
     '--tema-fondo': '#3f8fd4',
